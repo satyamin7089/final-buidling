@@ -2954,3 +2954,13 @@ p{color:var(--muted)}
 html body { overflow-x: clip; overflow-y: visible; }
 /* Source service CSS clips each section; let stacked sections overlap their siblings. */
 .stack-deck > .service-section { overflow: visible; }
+/* WordPress admin toolbar occupies viewport space for logged-in previews. */
+body { --b4u-wp-admin-offset: 0px; }
+body.admin-bar { --b4u-wp-admin-offset: 32px; }
+@media (max-width: 782px) { body.admin-bar { --b4u-wp-admin-offset: 46px; } }
+.stack-deck > .service-section:nth-child(1) { top: calc(96px + var(--b4u-wp-admin-offset)); }
+.stack-deck > .service-section:nth-child(2) { top: calc(110px + var(--b4u-wp-admin-offset)); }
+.stack-deck > .service-section:nth-child(3) { top: calc(124px + var(--b4u-wp-admin-offset)); }
+.stack-deck > .service-section:nth-child(4) { top: calc(138px + var(--b4u-wp-admin-offset)); }
+.stack-deck > .service-section:nth-child(5) { top: calc(152px + var(--b4u-wp-admin-offset)); }
+@media (max-width: 640px) { .stack-deck > .service-section { top: auto !important; } }
