@@ -2954,6 +2954,8 @@ p{color:var(--muted)}
 html body { overflow-x: clip; overflow-y: visible; }
 /* Source service CSS clips each section; let stacked sections overlap their siblings. */
 .stack-deck > .service-section { overflow: visible; }
+/* Odd source sections were transparent; opaque card faces prevent text bleeding through the stack. */
+.stack-deck > .service-section:nth-child(odd) { background: #fff; }
 /* WordPress admin toolbar occupies viewport space for logged-in previews. */
 body { --b4u-wp-admin-offset: 0px; }
 body.admin-bar { --b4u-wp-admin-offset: 32px; }
