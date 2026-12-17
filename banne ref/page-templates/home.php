@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/home.css. Shared script: js/theme.js.
+ * Page styles: css/pages/home.css. Home interaction: js/home-stack.js; shared script: js/theme.js.
  *
  * @package Build4U
  */
@@ -12,181 +12,828 @@
 defined( 'ABSPATH' ) || exit;
 
 build4u_use_page( 'home' );
+wp_enqueue_style( 'build4u-home-growth', build4u_theme_asset_url( 'css/pages/home-growth.css' ), array(), null );
+wp_enqueue_script( 'build4u-home-growth', build4u_theme_asset_url( 'js/home-growth.js' ), array(), null, true );
+wp_enqueue_script( 'build4u-home-stack', build4u_theme_asset_url( 'js/home-stack.js' ), array( 'build4u-home-growth' ), null, true );
 get_header();
 ob_start();
 ?>
 <main id="main">
-  <section class="hero">
-    <div class="hero-spotlight" aria-hidden="true"></div>
-    <div class="hero-glow a" aria-hidden="true"></div>
-    <div class="hero-glow b" aria-hidden="true"></div>
-    <picture class="hero-banner-art" aria-hidden="true"><source srcset="<?php echo esc_url( build4u_theme_asset_url( 'assets/home/growth-background.webp' ) ); ?>" type="image/webp"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/home/growth-background.png' ) ); ?>" width="285" height="365" alt="" decoding="async"></picture>
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="hero-kicker">
-          <span class="pulse" aria-hidden="true"></span>CRM · Websites · Organic Search · Automation</span>
-        <h1 class="hero-title">Built for leads. Wired to your <span class="underline-wrap">
-            <em>CRM.</em>
-            <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 10 C 50 2, 150 2, 198 9"></path></svg></span></h1>
-        <p class="hero-desc">We provide the CRM solution and connect it to your website. Forms in your own theme create CRM leads, pages load fast without plugin bloat, and organic search and automation bring the next customer in.</p>
-        <div class="hero-ctas">
-          <button type="button" class="btn btn-primary">Get free CRM consultation
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-          <a href="#crm-connection" class="btn btn-line">See how the CRM connects
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="m6 9 6 6 6-6"></path></svg></a></div>
-        <div class="hero-ctas secondary">
-          <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp
-            <?php echo build4u_whatsapp_icon( 16 ); ?></a>
-          <a href="#problems" class="btn btn-line">See the problems we fix
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="m6 9 6 6 6-6"></path></svg></a></div>
-        <ul class="trust-list">
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>CRM connected to your website</li>
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Our own plugins, not market plugins</li>
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Payments without WooCommerce</li>
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Transparent reporting, no lock-in</li></ul></div>
-      <div class="hero-visual">
-        <div class="crm" aria-label="Build4U CRM dashboard preview">
-          <div class="crm-top">
-            <span class="crm-dots" aria-hidden="true">
-              <i></i>
-              <i></i>
-              <i></i></span>
-            <span class="crm-title">Build4U CRM · Growth overview</span>
-            <span class="crm-live">
-              <span aria-hidden="true"></span>Live</span></div>
-          <div class="crm-kpis">
-            <div class="kpi">
-              <small>Leads today</small>
-              <b>
-                <span class="">128</span></b>
-              <em>▲ 24%</em></div>
-            <div class="kpi">
-              <small>Pipeline value</small>
-              <b>₹4.2L</b>
-              <em>▲ 18%</em></div>
-            <div class="kpi">
-              <small>Conversion</small>
-              <b>
-                <span class="">3.7%</span></b>
-              <em>▲ 1.2x</em></div></div>
-          <div class="crm-block">
-            <div class="crm-block-head">
-              <span>Leads trend</span>
-              <span>Last 14 days</span></div>
-            <svg class="line-chart" viewBox="0 0 600 96" role="img" aria-label="Leads trend over the last 14 days">
+  <div class="home-growth">
+  <svg width="0" height="0" class="hg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="hg-i-globe" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4.5" ry="9" />
+            <path d="M3 12h18" />
+          </g>
+        </symbol>
+<symbol id="hg-i-chart" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 17.5 8 11l4 3 9-9" />
+            <path d="M15 5h6v6" />
+          </g>
+        </symbol>
+<symbol id="hg-i-mega" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10v4h3l6 4V6l-6 4H3z" />
+            <path d="M15.5 9.5a4 4 0 010 5" />
+            <path d="M7 14.5V18a1.5 1.5 0 003 0v-2" />
+          </g>
+        </symbol>
+<symbol id="hg-i-chat" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1121 11.5z"
+            />
+          </g>
+        </symbol>
+<symbol id="hg-i-orbit" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="3.2" />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="10"
+              ry="4"
+              transform="rotate(-25 12 12)"
+            />
+            <circle
+              cx="20.6"
+              cy="8.2"
+              r="1.5"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+<symbol id="hg-i-arrow-r" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h16" />
+            <path d="M14 6l6 6-6 6" />
+          </g>
+        </symbol>
+<symbol id="hg-i-arrow-d" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 4v16" />
+            <path d="M6 14l6 6 6-6" />
+          </g>
+        </symbol>
+<symbol id="hg-i-star" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+<symbol id="hg-i-zap" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+<symbol id="hg-i-user-check" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="8" r="3.5" />
+            <path d="M4 20a6 6 0 0112 0" />
+            <path d="M15 11.5l2 2 4-4" />
+          </g>
+        </symbol>
+<symbol id="hg-i-home" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 11l9-8 9 8" />
+            <path d="M5.5 9.5V20h13V9.5" />
+          </g>
+        </symbol>
+<symbol id="hg-i-inbox" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 9l3-5h12l3 5v10H3z" />
+            <path d="M3 13h5l2 2.5h4L16 13h5" />
+          </g>
+        </symbol>
+<symbol id="hg-i-route" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="6" cy="18" r="2.5" />
+            <circle cx="18" cy="6" r="2.5" />
+            <path d="M8.5 18H14a4 4 0 004-4V8.5" />
+          </g>
+        </symbol>
+<symbol id="hg-i-refresh" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 4v5h-5" />
+            <path d="M3 15v5h5" />
+            <path d="M4.5 9.5a8 8 0 0113.4-3L21 9.5" />
+            <path d="M3 14.5l3.1 3a8 8 0 0013.4-3" />
+          </g>
+        </symbol>
+<symbol id="hg-i-trophy" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 4h10v5a5 5 0 01-10 0z" />
+            <path d="M7 5H4.5a2.5 2.5 0 002.5 4M17 5h2.5a2.5 2.5 0 01-2.5 4" />
+            <path d="M12 14v3" />
+            <path d="M8.5 20.5h7M10 17h4v3.5h-4z" />
+          </g>
+        </symbol>
+  </svg>
+      <section class="hg-hero" id="hg-ecosystem" aria-labelledby="hg-ecosystem-title">
+        <div class="hg-hero-glow hg-hero-glow--tl" aria-hidden="true"></div>
+        <div class="hg-hero-glow hg-hero-glow--br" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hg-hero-head">
+            <span class="hg-chip">Websites • SEO • Marketing • WhatsApp • CRM</span
+            >
+            <h2 id="hg-ecosystem-title">
+              A website alone doesn’t grow a business. A
+              <span class="hg-grad-word">connected ecosystem</span> does.
+            </h2>
+            <p class="hg-lead">
+              Build4U builds your website, ranks it, markets it, automates your
+              WhatsApp, and captures every lead in one CRM — so nothing slips
+              through the cracks.
+            </p>
+            <div class="hg-hero-ctas">
+              <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn btn-primary hg-magnetic"
+                >Get Your Free Growth Audit
+                <svg aria-hidden="true"><use href="#hg-i-arrow-r" /></svg
+              ></a>
+              <a href="#crm-connection" class="btn btn-ghost"
+                >See How It Connects
+                <svg aria-hidden="true"><use href="#hg-i-arrow-d" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div class="hg-command-zone" id="hg-commandZone">
+            <!-- LEFT RAIL (mirror of right rail) -->
+            <div class="hg-rail rail--left">
+              <div class="hg-card hg-stat-card">
+                <div class="hg-stat-inner">
+                  <div class="hg-stat-num">
+                    <span data-count="500" data-suffix="+">500+</span>
+                  </div>
+                  <div class="hg-stat-label">
+                    leads captured daily across client systems
+                  </div>
+                </div>
+              </div>
+              <div class="hg-card hg-stat-card">
+                <div class="hg-stat-inner">
+                  <div class="hg-stat-num">
+                    <span data-count="60" data-prefix="&lt;" data-suffix="s"
+                      >&lt;60s</span
+                    >
+                  </div>
+                  <div class="hg-stat-label">
+                    average auto follow-up response time
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER: living system diagram + ticker -->
+            <div class="hg-diagram-col">
+              <div class="hg-diagram-wrap" id="hg-diagramWrap">
+                <div class="hg-diagram" id="hg-diagram">
+                  <svg
+                    viewBox="0 0 720 520"
+                    role="group"
+                    aria-label="Build4U CRM at the center, connected to Website4U, SEO4U, Marketing4U and WhatsApp4U"
+                  >
+                    <defs>
+                      <linearGradient id="hg-gLine" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#0096C7" />
+                        <stop offset="1" stop-color="#00D2FF" />
+                      </linearGradient>
+                      <radialGradient id="hg-gGlow" cx=".5" cy=".5" r=".5">
+                        <stop
+                          offset="0"
+                          stop-color="#00D2FF"
+                          stop-opacity=".35"
+                        />
+                        <stop
+                          offset="1"
+                          stop-color="#00D2FF"
+                          stop-opacity="0"
+                        />
+                      </radialGradient>
+                      <filter
+                        id="hg-fGlow"
+                        x="-60%"
+                        y="-60%"
+                        width="220%"
+                        height="220%"
+                      >
+                        <feGaussianBlur stdDeviation="6" result="b" />
+                        <feMerge>
+                          <feMergeNode in="b" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    <!-- BACK LAYER: connection paths (node → hub) -->
+                    <g class="hg-layer-back">
+                      <path
+                        id="hg-conn-web"
+                        class="hg-conn"
+                        d="M360 56 Q390 158 360 260"
+                      />
+                      <path
+                        id="hg-conn-seo"
+                        class="hg-conn"
+                        d="M94 260 Q196 230 360 260"
+                      />
+                      <path
+                        id="hg-conn-mkt"
+                        class="hg-conn"
+                        d="M626 260 Q524 230 360 260"
+                      />
+                      <path
+                        id="hg-conn-wa"
+                        class="hg-conn"
+                        d="M360 464 Q390 362 360 260"
+                      />
+                      <circle class="hg-pulse-dot" r="4" data-path="hg-conn-web" />
+                      <circle class="hg-pulse-dot" r="4" data-path="hg-conn-seo" />
+                      <circle class="hg-pulse-dot" r="4" data-path="hg-conn-mkt" />
+                      <circle class="hg-pulse-dot" r="4" data-path="hg-conn-wa" />
+                    </g>
+
+                    <!-- PARTICLES -->
+                    <g class="hg-layer-particles" id="hg-particleLayer"></g>
+
+                    <!-- MID LAYER: hub + service nodes -->
+                    <g class="hg-layer-mid">
+                      <circle
+                        class="hg-hub-glow"
+                        cx="360"
+                        cy="260"
+                        r="110"
+                        fill="url(#hg-gGlow)"
+                      />
+                      <g class="hg-layer-hub">
+                        <rect
+                          class="hg-hub-rect"
+                          x="252"
+                          y="196"
+                          width="216"
+                          height="128"
+                          rx="20"
+                        />
+                        <g id="hg-hubIcon">
+                          <use
+                            href="#hg-i-orbit"
+                            x="348"
+                            y="220"
+                            width="24"
+                            height="24"
+                            class="hg-hub-icon"
+                          />
+                        </g>
+                        <text class="hg-hub-title" x="360" y="270">
+                          BUILD4U CRM
+                        </text>
+                        <text class="hg-hub-sub" x="360" y="292">
+                          every lead, one brain
+                        </text>
+                      </g>
+                      <g class="hg-layer-nodes">
+                        <g
+                          class="hg-node"
+                          data-node="web"
+                          tabindex="0"
+                          role="button"
+                          aria-label="Website4U"
+                          data-tip="Custom-coded sites. No templates, no market plugins."
+                        >
+                          <rect
+                            x="286"
+                            y="24"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#hg-i-globe"
+                            x="302"
+                            y="46"
+                            width="20"
+                            height="20"
+                            class="hg-node-icon"
+                          />
+                          <text class="hg-node-label" x="330" y="56">
+                            Website4U
+                          </text>
+                        </g>
+                        <g
+                          class="hg-node"
+                          data-node="seo"
+                          tabindex="0"
+                          role="button"
+                          aria-label="SEO4U"
+                          data-tip="Rank on Google where buyers are already searching."
+                        >
+                          <rect
+                            x="20"
+                            y="228"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#hg-i-chart"
+                            x="36"
+                            y="250"
+                            width="20"
+                            height="20"
+                            class="hg-node-icon"
+                          />
+                          <text class="hg-node-label" x="64" y="260">SEO4U</text>
+                        </g>
+                        <g
+                          class="hg-node"
+                          data-node="mkt"
+                          tabindex="0"
+                          role="button"
+                          aria-label="Marketing4U"
+                          data-tip="Social + email that keeps your brand unforgettable."
+                        >
+                          <rect
+                            x="552"
+                            y="228"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#hg-i-mega"
+                            x="568"
+                            y="250"
+                            width="20"
+                            height="20"
+                            class="hg-node-icon"
+                          />
+                          <text class="hg-node-label" x="596" y="260">
+                            Marketing4U
+                          </text>
+                        </g>
+                        <g
+                          class="hg-node"
+                          data-node="wa"
+                          tabindex="0"
+                          role="button"
+                          aria-label="WhatsApp4U"
+                          data-tip="Auto-replies, campaigns &amp; catalogs on WhatsApp."
+                        >
+                          <rect
+                            x="286"
+                            y="432"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#hg-i-chat"
+                            x="302"
+                            y="454"
+                            width="20"
+                            height="20"
+                            class="hg-node-icon"
+                          />
+                          <text class="hg-node-label" x="330" y="464">
+                            WhatsApp4U
+                          </text>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="hg-diagram-tip" id="hg-diagramTip" role="tooltip"></div>
+              </div>
+
+              <div class="hg-card hg-ticker">
+                <span class="hg-ticker-dot" aria-hidden="true"></span>
+                <span class="hg-ticker-msg" id="hg-tickerMsg">
+                  <svg aria-hidden="true">
+                    <use href="#hg-i-zap" id="hg-tickerIconUse" />
+                  </svg>
+                  <span class="hg-ticker-text" id="hg-tickerText"
+                    >New lead from Website4U → CRM</span
+                  >
+                </span>
+              </div>
+            </div>
+
+            <!-- RIGHT RAIL (exact mirror of left rail) -->
+            <div class="hg-rail rail--right">
+              <div class="hg-card hg-stat-card">
+                <div class="hg-stat-inner">
+                  <div class="hg-stat-num"><span data-count="0">0</span></div>
+                  <div class="hg-stat-label">
+                    missed leads. Ever. That’s the promise.
+                  </div>
+                </div>
+              </div>
+              <div class="hg-card hg-stat-card">
+                <div class="hg-stat-inner">
+                  <div class="hg-stat-num">
+                    <span data-count="5" data-final="5→1">5→1</span>
+                  </div>
+                  <div class="hg-stat-label">
+                    five services, one partner, one invoice
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<section class="growth-chat" aria-labelledby="hg-growth-chat-title">
+        <div class="container">
+          <div class="hg-service-row is-reversed">
+            <div class="hg-service-copy">
+              <span class="hg-service-chip">04 — WhatsApp4U</span>
+              <h2 class="hg-service-title" id="hg-growth-chat-title">
+                Instant WhatsApp automation, campaigns &amp; chatbots.
+              </h2>
+              <p class="hg-service-desc">
+                Powered by our dedicated automation engine
+                (<strong>whatsapp.asrsbot.in</strong>), your business replies to
+                inquiries in under 2 seconds—sharing interactive catalogs,
+                qualifying budget, and pushing verified leads straight into your
+                CRM.
+              </p>
+              <div class="hg-glossary-list">
+                <div class="hg-glossary-item">
+                  <span class="hg-glossary-term">24/7 Smart Chatbots</span>
+                  <span class="hg-glossary-def"
+                    >— Qualifies leads, answers FAQs, and books demos while your
+                    team sleeps.</span
+                  >
+                </div>
+                <div class="hg-glossary-item">
+                  <span class="hg-glossary-term">Broadcast Campaigns</span>
+                  <span class="hg-glossary-def"
+                    >— High-open-rate promotional drops with one-tap interactive
+                    reply buttons.</span
+                  >
+                </div>
+                <div class="hg-glossary-item">
+                  <span class="hg-glossary-term">Direct CRM Sync</span>
+                  <span class="hg-glossary-def"
+                    >— Every WhatsApp conversation logs automatically under the
+                    contact’s CRM timeline.</span
+                  >
+                </div>
+              </div>
+              <a href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>" class="hg-explore-link">
+                <span>Explore WhatsApp4U Automation</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="hg-service-visual">
+              <div class="hg-visual-card" id="hg-whatsappDiagram">
+                <div class="hg-wa-phone">
+                  <div class="hg-wa-screen">
+                    <div class="hg-wa-header">
+                      <div class="hg-wa-bot-info">
+                        <div class="hg-wa-avatar">4U</div>
+                        <div>
+                          <div
+                            style="
+                              font-family: var(--font-head);
+                              font-size: 0.82rem;
+                              font-weight: 700;
+                            "
+                          >
+                            Build4U Assistant
+                          </div>
+                          <div style="font-size: 0.68rem; opacity: 0.85">
+                            whatsapp.asrsbot.in • Online
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        style="
+                          font-size: 0.68rem;
+                          background: rgba(255, 255, 255, 0.18);
+                          padding: 3px 8px;
+                          border-radius: 99px;
+                        "
+                        >Auto-Bot</span
+                      >
+                    </div>
+
+                    <div
+                      class="hg-wa-chat-body"
+                      id="hg-waChatBody"
+                      aria-label="Example automated conversation"
+                    >
+                      <div class="hg-wa-msg hg-wa-msg-user" id="hg-waMsg1">
+                        Hi! Need a custom website + automated lead tracking for
+                        our sales team.
+                      </div>
+                      <div class="hg-wa-msg hg-wa-msg-bot" id="hg-waMsg2">
+                        Hey Vikram! 👋 Instant reply from Build4U. Would you
+                        like to view our interactive ecosystem package?
+                      </div>
+                      <div
+                        class="hg-wa-msg hg-wa-msg-bot"
+                        id="hg-waMsg3"
+                        style="background: #fff"
+                      >
+                        <strong
+                          style="
+                            color: var(--navy);
+                            display: block;
+                            margin-bottom: 2px;
+                          "
+                          >📦 Full Growth Ecosystem</strong
+                        >
+                        <span style="font-size: 0.72rem; color: var(--muted)"
+                          >Website + SEO + WhatsApp Bot + Built-in CRM</span
+                        >
+                      </div>
+                      <div class="hg-wa-msg hg-wa-msg-crm" id="hg-waMsg4">
+                        ⚡ Lead captured to CRM &amp; assigned to Riya
+                      </div>
+                      <div class="hg-wa-typing is-hidden" aria-hidden="true" id="hg-waTyping">
+                        <span class="hg-wa-dot"></span><span class="hg-wa-dot"></span
+                        ><span class="hg-wa-dot"></span>
+                        <span style="margin-left: 4px">Bot typing…</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="growth-workflow" aria-labelledby="hg-growth-workflow-title">
+        <div class="container">
+          <div class="hg-sec-head hg-center">
+            <span class="hg-chip">How It Works</span>
+            <h2 id="hg-growth-workflow-title">From stranger to customer — on autopilot.</h2>
+            <p class="hg-lead">
+              A visitor lands on your website and becomes a customer while you
+              focus on running your business.
+            </p>
+          </div>
+
+          <div class="hg-flow" id="hg-flow">
+            <svg
+              class="flow-track hg-flow-track--h"
+              viewBox="0 0 100 2"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
               <defs>
-                <linearGradient id="leadFill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.35"></stop>
-                  <stop offset="100%" stop-color="#00D2FF" stop-opacity="0"></stop></linearGradient></defs>
-              <line class="grid-line" x1="0" x2="600" y1="24" y2="24"></line>
-              <line class="grid-line" x1="0" x2="600" y1="48" y2="48"></line>
-              <line class="grid-line" x1="0" x2="600" y1="72" y2="72"></line>
-              <path class="area in" d="M12.0 64.0 L56.3 59.6 L100.6 62.9 L144.9 54.1 L189.2 49.6 L233.5 51.9 L277.8 44.1 L322.2 46.3 L366.5 38.6 L410.8 40.8 L455.1 31.9 L499.4 26.4 L543.7 29.7 L588.0 19.7 L588.0 96 L12 96 Z" fill="url(#leadFill)"></path>
-              <path class="stroke in" d="M12.0 64.0 L56.3 59.6 L100.6 62.9 L144.9 54.1 L189.2 49.6 L233.5 51.9 L277.8 44.1 L322.2 46.3 L366.5 38.6 L410.8 40.8 L455.1 31.9 L499.4 26.4 L543.7 29.7 L588.0 19.7" pathLength="1" fill="none"></path>
-              <circle class="dot in" cx="588" cy="19.714285714285722" r="5"></circle></svg></div>
-          <div class="crm-row">
-            <div class="crm-block">
-              <div class="crm-block-head">
-                <span>Lead sources</span></div>
-              <div class="donut-wrap">
-                <svg class="donut" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Lead sources breakdown">
-                  <g transform="rotate(-90 48 48)">
-                    <circle cx="48" cy="48" r="42" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="12"></circle>
-                    <circle cx="48" cy="48" r="42" fill="none" stroke="#00D2FF" stroke-width="12" pathLength="100" stroke-dasharray="46 54" stroke-dashoffset="0" class="donut-seg" style="transition-delay: 0ms;"></circle>
-                    <circle cx="48" cy="48" r="42" fill="none" stroke="#38BDF8" stroke-width="12" pathLength="100" stroke-dasharray="24 76" stroke-dashoffset="-46" class="donut-seg" style="transition-delay: 180ms;"></circle>
-                    <circle cx="48" cy="48" r="42" fill="none" stroke="#0284C7" stroke-width="12" pathLength="100" stroke-dasharray="18 82" stroke-dashoffset="-70" class="donut-seg" style="transition-delay: 360ms;"></circle>
-                    <circle cx="48" cy="48" r="42" fill="none" stroke="#1E40AF" stroke-width="12" pathLength="100" stroke-dasharray="12 88" stroke-dashoffset="-88" class="donut-seg" style="transition-delay: 540ms;"></circle></g></svg>
-                <ul class="legend">
-                  <li>
-                    <i style="background: rgb(0, 210, 255);"></i>WhatsApp
-                    <b>46%</b></li>
-                  <li>
-                    <i style="background: rgb(56, 189, 248);"></i>Website
-                    <b>24%</b></li>
-                  <li>
-                    <i style="background: rgb(2, 132, 199);"></i>Google Maps
-                    <b>18%</b></li>
-                  <li>
-                    <i style="background: rgb(30, 64, 175);"></i>Meta Ads
-                    <b>12%</b></li></ul></div></div>
-            <div class="crm-block">
-              <div class="crm-block-head">
-                <span>Funnel</span>
-                <span>This month</span></div>
-              <div class="funnel">
-                <div class="funnel-row">
-                  <span class="funnel-label">Visitors</span>
-                  <div class="funnel-track">
-                    <div class="funnel-fill" style="width: 100%; transition-delay: 0ms;"></div></div>
-                  <span class="funnel-val">6,000</span></div>
-                <div class="funnel-row">
-                  <span class="funnel-label">WhatsApp chats</span>
-                  <div class="funnel-track">
-                    <div class="funnel-fill" style="width: 62%; transition-delay: 120ms;"></div></div>
-                  <span class="funnel-val">1,140</span></div>
-                <div class="funnel-row">
-                  <span class="funnel-label">Qualified leads</span>
-                  <div class="funnel-track">
-                    <div class="funnel-fill" style="width: 38%; transition-delay: 240ms;"></div></div>
-                  <span class="funnel-val">222</span></div>
-                <div class="funnel-row">
-                  <span class="funnel-label">Consults booked</span>
-                  <div class="funnel-track">
-                    <div class="funnel-fill" style="width: 18%; transition-delay: 360ms;"></div></div>
-                  <span class="funnel-val">96</span></div>
-                <div class="funnel-row">
-                  <span class="funnel-label">Deals won</span>
-                  <div class="funnel-track">
-                    <div class="funnel-fill" style="width: 8%; transition-delay: 480ms;"></div></div>
-                  <span class="funnel-val">31</span></div></div></div></div>
-          <div class="crm-block">
-            <div class="crm-block-head">
-              <span>Incoming qualified leads</span>
-              <span>Auto-scored</span></div>
-            <div class="feed-list">
-              <div class="feed-item">
-                <span class="avatar">AV</span>
-                <div class="feed-meta">
-                  <b>Ananya Verma</b>
-                  <small>Lucknow · Website redesign</small></div>
-                <span class="score">92</span></div>
-              <div class="feed-item">
-                <span class="avatar">RG</span>
-                <div class="feed-meta">
-                  <b>Rohit Gupta</b>
-                  <small>Kanpur · WhatsApp API</small></div>
-                <span class="score">88</span></div>
-              <div class="feed-item">
-                <span class="avatar">PS</span>
-                <div class="feed-meta">
-                  <b>Priya Singh</b>
-                  <small>Noida · Google Maps SEO</small></div>
-                <span class="score">81</span></div></div></div>
-          <p class="crm-note">Demo data for illustration</p></div>
-        <div class="float-badge top">
-          <span class="pulse" aria-hidden="true"></span>
-          <div>
-            <b>Official WhatsApp Business Platform</b>
-            <small>Opt-in, template-based messaging</small></div></div>
-        <button type="button" class="float-badge bottom">
-          <span class="play-disc">
-            <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-          <div>
-            <b>Get a free CRM consultation</b>
-            <small>Forms, leads and follow-up</small></div></button></div></div></section>
+                <linearGradient id="hg-gFlow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0096C7" />
+                  <stop offset="1" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+              <path
+                id="hg-flowPathH"
+                d="M0 1 H100"
+                fill="none"
+                stroke="url(#hg-gFlow)"
+                stroke-width="2"
+                pathLength="100"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <svg
+              class="flow-track hg-flow-track--v"
+              viewBox="0 0 2 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="hg-gFlowV" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0096C7" />
+                  <stop offset="1" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+              <path
+                id="hg-flowPathV"
+                d="M1 0 V100"
+                fill="none"
+                stroke="url(#hg-gFlowV)"
+                stroke-width="2"
+                pathLength="100"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <div class="hg-flow-dot" id="hg-flowDot" aria-hidden="true"></div>
+
+            <div class="hg-flow-node" style="--x: 8.33%">
+              <span class="hg-flow-circle"
+                ><svg aria-hidden="true"><use href="#hg-i-home" /></svg
+              ></span>
+              <span class="hg-flow-label">Visitor lands</span>
+              <span class="hg-flow-caption">on your Build4U website</span>
+            </div>
+            <div class="hg-flow-node" style="--x: 25%">
+              <span class="hg-flow-circle"
+                ><svg aria-hidden="true"><use href="#hg-i-chat" /></svg
+              ></span>
+              <span class="hg-flow-label">Reaches out</span>
+              <span class="hg-flow-caption">form fill or WhatsApp message</span>
+            </div>
+            <div class="hg-flow-node" style="--x: 41.66%">
+              <span class="hg-flow-circle"
+                ><svg aria-hidden="true"><use href="#hg-i-inbox" /></svg
+              ></span>
+              <span class="hg-flow-label">Lead enters CRM</span>
+              <span class="hg-flow-caption"
+                >captured automatically, instantly</span
+              >
+            </div>
+            <div class="hg-flow-node" style="--x: 58.33%">
+              <span class="hg-flow-circle"
+                ><svg aria-hidden="true"><use href="#hg-i-route" /></svg
+              ></span>
+              <span class="hg-flow-label">Right person assigned</span>
+              <span class="hg-flow-caption">auto-routed by rules you set</span>
+            </div>
+            <div class="hg-flow-node" style="--x: 75%">
+              <span class="hg-flow-circle"
+                ><svg aria-hidden="true"><use href="#hg-i-refresh" /></svg
+              ></span>
+              <span class="hg-flow-label">Auto follow-ups</span>
+              <span class="hg-flow-caption"
+                >WhatsApp + email until they reply</span
+              >
+            </div>
+            <div class="hg-flow-node" style="--x: 91.66%">
+              <span class="hg-flow-circle"
+                ><svg aria-hidden="true"><use href="#hg-i-trophy" /></svg
+              ></span>
+              <span class="hg-flow-label">Deal won</span>
+              <span class="hg-flow-caption">revenue, on repeat</span>
+            </div>
+          </div>
+        </div>
+      </section>
+</div>
+
+
+  <section class="b4u-outcomes" aria-labelledby="b4u-outcomes-title">
+    <div class="container b4u-outcomes-inner">
+      <div class="b4u-outcomes-copy">
+        <span class="b4u-outcomes-eyebrow"><span aria-hidden="true"></span>Technology with a purpose</span>
+        <h2 id="b4u-outcomes-title">Practical technology, connected to business outcomes.</h2>
+        <p>We use maintainable tools and official platforms to create clearer customer journeys — then measure the signals that matter.</p>
+      </div>
+      <div class="b4u-outcomes-visual" aria-label="Five connected services working together">
+        <div class="b4u-outcomes-orbit" aria-hidden="true"></div>
+        <div class="b4u-outcomes-center"><span>Build4U</span><small>connected growth</small></div>
+        <span class="b4u-outcomes-node node-web">Website</span><span class="b4u-outcomes-node node-chat">WhatsApp</span><span class="b4u-outcomes-node node-search">SEO</span><span class="b4u-outcomes-node node-social">Social</span><span class="b4u-outcomes-node node-mail">Marketing</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="b4u-service-stack" aria-labelledby="b4u-service-stack-title" data-service-stack>
+    <div class="container b4u-stack-container">
+      <header class="b4u-stack-heading">
+        <span class="b4u-outcomes-eyebrow"><span aria-hidden="true"></span>One connected growth system</span>
+        <h2 id="b4u-service-stack-title">Five services. One stronger customer journey.</h2>
+        <p>Scroll to explore how each part moves your business forward.</p>
+      </header>
+      <div class="b4u-stack-track">
+        <article class="b4u-stack-card stack-website" id="stack-website4u" aria-labelledby="stack-website-title" style="--stack-index:0">
+          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 01 <i>/ Digital foundation</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h8M8 16h5"/></svg></span><h3 id="stack-website-title">Website4U</h3></div><strong class="b4u-stack-tagline">Websites built for business growth.</strong><p>Fast, mobile-first websites that explain what you do, earn trust quickly and make it easy for the right customers to contact you.</p><ul class="b4u-stack-points"><li>Business websites, landing pages &amp; e-commerce</li><li>Responsive development and performance optimisation</li><li>Lead-generation forms, analytics &amp; WhatsApp integration</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">Explore Website4U <span aria-hidden="true">↗</span></a></div>
+          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-browser"><div class="stack-browser-bar"><i></i><i></i><i></i><span>yourbusiness.in</span></div><div class="stack-browser-body"><div class="stack-browser-copy"><b>Make your next<br>move count.</b><span></span><span></span><i>Get started</i></div><div class="stack-browser-image"></div></div></div><div class="stack-art-badge"><b>Fast by design</b><span>Built for every screen</span></div><div class="stack-art-orbit"></div></div>
+        </article>
+        <article class="b4u-stack-card stack-whatsapp" id="stack-whatsapp4u" aria-labelledby="stack-whatsapp-title" data-whatsapp-demo style="--stack-index:1">
+          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 02 <i>/ Customer conversation</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20l.9-4.8a8.5 8.5 0 1 1 16.6-3.7Z"/><path d="M8 8.5c.8 3 2.5 4.7 5.5 5.5l1.3-1.2 2 .8"/></svg></span><h3 id="stack-whatsapp-title">WhatsApp4U</h3></div><strong class="b4u-stack-tagline">Turn conversations into business.</strong><p>Connect enquiries, sales, notifications and support through the WhatsApp Business Platform — with organised follow-up instead of scattered chats.</p><ul class="b4u-stack-points"><li>WhatsApp Business Platform setup &amp; entry points</li><li>Multi-user sales and support workflows</li><li>CRM integration and consent-aware messaging</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>">Explore WhatsApp4U <span aria-hidden="true">↗</span></a><a class="b4u-wa-live-link" href="https://wa.me/917007607191?text=Hi%2C%20I%27d%20like%20to%20explore%20WhatsApp4U." target="_blank" rel="noopener noreferrer">Start a real WhatsApp chat <span aria-hidden="true">↗</span></a></div>
+          <div class="b4u-stack-art b4u-chat-demo"><div class="stack-chat-window"><div class="stack-chat-head"><span class="stack-chat-avatar">B</span><span><b>Build4U Conversations</b><small><i></i> Typically replies promptly</small></span><span class="stack-chat-secure">Connected</span></div><div class="stack-chat-body" aria-live="polite" aria-label="Automated WhatsApp conversation demo"><div class="stack-chat-bubble from-customer" data-chat-step="0">Hi! I’m looking for a website for my business.<small>10:24 AM</small></div><div class="stack-chat-typing" data-chat-typing><i></i><i></i><i></i><span>Build4U is replying</span></div><div class="stack-chat-bubble from-business" data-chat-step="1">Absolutely! What would you like your website to help you achieve?<small>10:24 AM <b>✓✓</b></small></div><div class="stack-chat-bubble from-customer" data-chat-step="2">More enquiries, and an easier way to follow them up.<small>10:25 AM</small></div><div class="stack-chat-bubble from-business" data-chat-step="3">We can connect your website enquiries directly to your CRM.<small>10:25 AM <b>✓✓</b></small></div><div class="stack-chat-confirm" data-chat-step="4"><span>✓</span> New lead captured · Follow-up ready</div></div><div class="stack-chat-foot"><span>Conversation preview</span><button type="button" data-chat-replay>Replay 9-second demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17a8 8 0 0 0 13.7 1.7L20 16M4 7l2.3-2.7A8 8 0 0 1 20 7"/></svg></button></div></div><div class="stack-chat-timer" aria-hidden="true"><span data-chat-progress></span></div></div>
+        </article>
+        <article class="b4u-stack-card stack-seo" id="stack-seo4u" aria-labelledby="stack-seo-title" style="--stack-index:2">
+          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 03 <i>/ Organic discovery</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.5M10.8 8v5.5"/></svg></span><h3 id="stack-seo-title">SEO4U</h3></div><strong class="b4u-stack-tagline">Get found when customers search.</strong><p>Build sustainable organic visibility and attract qualified search traffic through technical improvements, useful content and a search-ready website.</p><ul class="b4u-stack-points"><li>Website audits, keyword &amp; intent research</li><li>Technical and on-page SEO, content structure</li><li>Local visibility, internal links &amp; clear reporting</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>">Explore SEO4U <span aria-hidden="true">↗</span></a></div>
+          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-search-card"><div class="stack-search-field"><span>⌕</span> services near me <b>Search</b></div><div class="stack-search-result"><i>1</i><span><b>Your Business — Official Website</b><small>Clear answers · Useful content · Easy enquiry</small></span></div><div class="stack-search-result"><i>2</i><span><b>Business directory</b><small>Company profile and services</small></span></div><div class="stack-chart"><small>Visibility trend</small><div><i style="--bar:34%"></i><i style="--bar:48%"></i><i style="--bar:43%"></i><i style="--bar:68%"></i><i style="--bar:58%"></i><i style="--bar:82%"></i><i style="--bar:96%"></i></div></div></div></div>
+        </article>
+        <article class="b4u-stack-card stack-social" id="stack-smo4u" aria-labelledby="stack-smo-title" style="--stack-index:3">
+          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 04 <i>/ Brand engagement</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.1-8.8 11-8.8 11S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></span><h3 id="stack-smo-title">SMO4U</h3></div><strong class="b4u-stack-tagline">Strengthen your social presence.</strong><p>Improve your brand presence, content consistency and engagement across social channels with a planned, business-led approach.</p><ul class="b4u-stack-points"><li>Social strategy, profile optimisation &amp; planning</li><li>Content calendar and brand consistency</li><li>Community engagement and performance reporting</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>">Explore SMO4U <span aria-hidden="true">↗</span></a></div>
+          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-social-card"><div class="stack-social-top"><b>Social workspace</b><span>Content plan</span></div><div class="stack-social-art"></div><b class="stack-social-caption">A clearer story for your brand.</b><div class="stack-social-line"></div><div class="stack-social-line short"></div><div class="stack-social-stats"><span>♥ 248</span><span>◌ 36</span><span>↗ 18</span></div><div class="stack-social-pill">Consistent &amp; recognisable</div></div></div>
+        </article>
+        <article class="b4u-stack-card stack-marketing" id="stack-marketing4u" aria-labelledby="stack-marketing-title" style="--stack-index:4">
+          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 05 <i>/ Lead nurture</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><h3 id="stack-marketing-title">Marketing4U</h3></div><strong class="b4u-stack-tagline">Nurture leads into customers.</strong><p>Use targeted and automated email communication to engage prospects and existing customers — with consent, relevance and clear reporting.</p><ul class="b4u-stack-points"><li>Email strategy, newsletters &amp; nurture sequences</li><li>Audience segmentation and automation workflows</li><li>Consent management and campaign reporting</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>">Explore Marketing4U <span aria-hidden="true">↗</span></a></div>
+          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-email-card"><div class="stack-email-top"><span>✉</span><b>Marketing4U Campaign Studio</b></div><div class="stack-email-body"><small>A useful update for your customers</small><div class="stack-email-banner"><b>Stay connected with what matters.</b><i></i><i></i><span>Learn more</span></div><div class="stack-email-metrics"><span><small>Audience</small><b>Engaged leads</b></span><span><small>Sequence</small><b>Welcome flow</b></span></div></div></div><div class="stack-email-float">Relevant by design <span>Consent-first communication</span></div></div>
+        </article>
+      </div>
+      <p class="b4u-stack-endnote">Built around your customers. Connected to your business goals.</p>
+    </div>
+  </section>
+
   <section id="home-service-suite" class="section b4u-addition b4u-suite" aria-labelledby="home-service-suite-title">
     <div class="container">
       <div class="section-head">
