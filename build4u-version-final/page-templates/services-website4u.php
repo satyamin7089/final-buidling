@@ -1,5 +1,8 @@
 <?php
-/** Template Name: Build4U Service: Website4U */
+/**
+ * Template Name: Build4U Service: Website4U
+ * Template Post Type: page
+ */
 defined( 'ABSPATH' ) || exit;
 build4u_use_page( 'services-website4u' );
 get_header();
