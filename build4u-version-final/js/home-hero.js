@@ -8,6 +8,21 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const lenis = !reduced && window.Lenis ? new window.Lenis({ duration: 1.1, smoothWheel: true }) : null;
+  if (lenis) {
+    lenis.on('scroll', () => window.ScrollTrigger?.update());
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    new MutationObserver(() => {
+      if (document.body.classList.contains('drawer-open') || document.body.classList.contains('modal-open')) lenis.stop();
+      else lenis.start();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    $$('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href');
+      const target = href && href.length > 1 ? $(href) : null;
+      if (target) { event.preventDefault(); lenis.scrollTo(target, { offset: -72, duration: 1.2 }); }
+    }));
+  }
   const zone = $('#commandZone');
   const diagram = $('#diagram');
 
