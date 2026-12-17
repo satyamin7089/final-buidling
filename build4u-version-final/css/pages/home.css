@@ -2949,7 +2949,7 @@ p{color:var(--muted)}
         }
       }
     </style>
-.stack-section{position:relative;padding:72px 0 0;background:#f7faff}.stack-deck{position:relative;isolation:isolate}.stack-deck>.service-section{box-sizing:border-box;position:sticky;top:96px;display:flex;align-items:center;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);padding-block:clamp(48px,7vh,88px);scroll-margin-top:96px;overflow:visible;box-shadow:0 -18px 54px rgba(10,35,64,.08)}.stack-deck>.service-section:nth-child(1){top:96px;z-index:1}.stack-deck>.service-section:nth-child(2){top:110px;z-index:2}.stack-deck>.service-section:nth-child(3){top:124px;z-index:3}.stack-deck>.service-section:nth-child(4){top:138px;z-index:4}.stack-deck>.service-section:nth-child(5){top:152px;z-index:5}@media(max-width:640px){.stack-section{padding-top:0}.stack-deck>.service-section{position:relative;top:auto;display:block;min-height:0;padding-block:74px;box-shadow:none}}/* Keep the 3.html horizontal-clipping rule from creating a scroll container that
+.stack-section{position:relative;padding:72px 0 0;background:#f7faff}.stack-deck{position:relative;isolation:isolate}.stack-deck>.service-section{box-sizing:border-box;position:sticky;top:96px;display:flex;align-items:center;min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);padding-block:clamp(48px,7vh,88px);scroll-margin-top:96px;overflow:visible;box-shadow:0 -18px 54px rgba(10,35,64,.08)}.stack-deck>.service-section:nth-child(1){top:96px;z-index:1}.stack-deck>.service-section:nth-child(2){top:110px;z-index:2}.stack-deck>.service-section:nth-child(3){top:124px;z-index:3}.stack-deck>.service-section:nth-child(4){top:138px;z-index:4}.stack-deck>.service-section:nth-child(5){top:152px;z-index:5}@media(max-width:640px){.stack-section{padding-top:0}.stack-deck>.service-section{position:sticky;display:block;min-height:calc(100vh - 70px - var(--b4u-wp-admin-offset,0px));min-height:calc(100svh - 70px - var(--b4u-wp-admin-offset,0px));padding:54px 0 28px;box-shadow:0 -12px 36px rgba(10,35,64,.1)}.stack-deck>.service-section:nth-child(1){top:70px}.stack-deck>.service-section:nth-child(2){top:80px}.stack-deck>.service-section:nth-child(3){top:90px}.stack-deck>.service-section:nth-child(4){top:100px}.stack-deck>.service-section:nth-child(5){top:110px}}/* Keep the 3.html horizontal-clipping rule from creating a scroll container that
    interferes with position: sticky. Sticky service cards must track the viewport. */
 html body { overflow-x: clip; overflow-y: visible; }
 /* Source service CSS clips each section; let stacked sections overlap their siblings. */
@@ -2965,4 +2965,10 @@ body.admin-bar { --b4u-wp-admin-offset: 32px; }
 .stack-deck > .service-section:nth-child(3) { top: calc(124px + var(--b4u-wp-admin-offset)); }
 .stack-deck > .service-section:nth-child(4) { top: calc(138px + var(--b4u-wp-admin-offset)); }
 .stack-deck > .service-section:nth-child(5) { top: calc(152px + var(--b4u-wp-admin-offset)); }
-@media (max-width: 640px) { .stack-deck > .service-section { top: auto !important; } }
+@media (max-width: 640px) {
+  .stack-deck > .service-section:nth-child(1) { top: calc(70px + var(--b4u-wp-admin-offset)); }
+  .stack-deck > .service-section:nth-child(2) { top: calc(80px + var(--b4u-wp-admin-offset)); }
+  .stack-deck > .service-section:nth-child(3) { top: calc(90px + var(--b4u-wp-admin-offset)); }
+  .stack-deck > .service-section:nth-child(4) { top: calc(100px + var(--b4u-wp-admin-offset)); }
+  .stack-deck > .service-section:nth-child(5) { top: calc(110px + var(--b4u-wp-admin-offset)); }
+}
