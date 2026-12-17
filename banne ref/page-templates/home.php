@@ -4,7 +4,8 @@
  * Template Post Type: page
  *
  * Build4U page template for /. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/home.css. Home interaction: js/home-stack.js; shared script: js/theme.js.
+ * Page styles: css/pages/home.css and css/pages/home-services-stack.css.
+ * Home interactions: js/home-growth.js and js/home-stack.js; shared script: js/theme.js.
  *
  * @package Build4U
  */
@@ -13,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 build4u_use_page( 'home' );
 wp_enqueue_style( 'build4u-home-growth', build4u_theme_asset_url( 'css/pages/home-growth.css' ), array(), null );
+wp_enqueue_style( 'build4u-home-services-stack', build4u_theme_asset_url( 'css/pages/home-services-stack.css' ), array( 'build4u-home-growth' ), null );
 wp_enqueue_script( 'build4u-home-growth', build4u_theme_asset_url( 'js/home-growth.js' ), array(), null, true );
 wp_enqueue_script( 'build4u-home-stack', build4u_theme_asset_url( 'js/home-stack.js' ), array( 'build4u-home-growth' ), null, true );
 get_header();
@@ -801,37 +803,198 @@ ob_start();
     </div>
   </section>
 
-  <section class="b4u-service-stack" aria-labelledby="b4u-service-stack-title" data-service-stack>
-    <div class="container b4u-stack-container">
-      <header class="b4u-stack-heading">
-        <span class="b4u-outcomes-eyebrow"><span aria-hidden="true"></span>One connected growth system</span>
-        <h2 id="b4u-service-stack-title">Five services. One stronger customer journey.</h2>
-        <p>Scroll to explore how each part moves your business forward.</p>
-      </header>
-      <div class="b4u-stack-track">
-        <article class="b4u-stack-card stack-website" id="stack-website4u" aria-labelledby="stack-website-title" style="--stack-index:0">
-          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 01 <i>/ Digital foundation</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h8M8 16h5"/></svg></span><h3 id="stack-website-title">Website4U</h3></div><strong class="b4u-stack-tagline">Websites built for business growth.</strong><p>Fast, mobile-first websites that explain what you do, earn trust quickly and make it easy for the right customers to contact you.</p><ul class="b4u-stack-points"><li>Business websites, landing pages &amp; e-commerce</li><li>Responsive development and performance optimisation</li><li>Lead-generation forms, analytics &amp; WhatsApp integration</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">Explore Website4U <span aria-hidden="true">↗</span></a></div>
-          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-browser"><div class="stack-browser-bar"><i></i><i></i><i></i><span>yourbusiness.in</span></div><div class="stack-browser-body"><div class="stack-browser-copy"><b>Make your next<br>move count.</b><span></span><span></span><i>Get started</i></div><div class="stack-browser-image"></div></div></div><div class="stack-art-badge"><b>Fast by design</b><span>Built for every screen</span></div><div class="stack-art-orbit"></div></div>
-        </article>
-        <article class="b4u-stack-card stack-whatsapp" id="stack-whatsapp4u" aria-labelledby="stack-whatsapp-title" data-whatsapp-demo style="--stack-index:1">
-          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 02 <i>/ Customer conversation</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20l.9-4.8a8.5 8.5 0 1 1 16.6-3.7Z"/><path d="M8 8.5c.8 3 2.5 4.7 5.5 5.5l1.3-1.2 2 .8"/></svg></span><h3 id="stack-whatsapp-title">WhatsApp4U</h3></div><strong class="b4u-stack-tagline">Turn conversations into business.</strong><p>Connect enquiries, sales, notifications and support through the WhatsApp Business Platform — with organised follow-up instead of scattered chats.</p><ul class="b4u-stack-points"><li>WhatsApp Business Platform setup &amp; entry points</li><li>Multi-user sales and support workflows</li><li>CRM integration and consent-aware messaging</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>">Explore WhatsApp4U <span aria-hidden="true">↗</span></a><a class="b4u-wa-live-link" href="https://wa.me/917007607191?text=Hi%2C%20I%27d%20like%20to%20explore%20WhatsApp4U." target="_blank" rel="noopener noreferrer">Start a real WhatsApp chat <span aria-hidden="true">↗</span></a></div>
-          <div class="b4u-stack-art b4u-chat-demo"><div class="stack-chat-window"><div class="stack-chat-head"><span class="stack-chat-avatar">B</span><span><b>Build4U Conversations</b><small><i></i> Typically replies promptly</small></span><span class="stack-chat-secure">Connected</span></div><div class="stack-chat-body" aria-live="polite" aria-label="Automated WhatsApp conversation demo"><div class="stack-chat-bubble from-customer" data-chat-step="0">Hi! I’m looking for a website for my business.<small>10:24 AM</small></div><div class="stack-chat-typing" data-chat-typing><i></i><i></i><i></i><span>Build4U is replying</span></div><div class="stack-chat-bubble from-business" data-chat-step="1">Absolutely! What would you like your website to help you achieve?<small>10:24 AM <b>✓✓</b></small></div><div class="stack-chat-bubble from-customer" data-chat-step="2">More enquiries, and an easier way to follow them up.<small>10:25 AM</small></div><div class="stack-chat-bubble from-business" data-chat-step="3">We can connect your website enquiries directly to your CRM.<small>10:25 AM <b>✓✓</b></small></div><div class="stack-chat-confirm" data-chat-step="4"><span>✓</span> New lead captured · Follow-up ready</div></div><div class="stack-chat-foot"><span>Conversation preview</span><button type="button" data-chat-replay>Replay 9-second demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17a8 8 0 0 0 13.7 1.7L20 16M4 7l2.3-2.7A8 8 0 0 1 20 7"/></svg></button></div></div><div class="stack-chat-timer" aria-hidden="true"><span data-chat-progress></span></div></div>
-        </article>
-        <article class="b4u-stack-card stack-seo" id="stack-seo4u" aria-labelledby="stack-seo-title" style="--stack-index:2">
-          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 03 <i>/ Organic discovery</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.5M10.8 8v5.5"/></svg></span><h3 id="stack-seo-title">SEO4U</h3></div><strong class="b4u-stack-tagline">Get found when customers search.</strong><p>Build sustainable organic visibility and attract qualified search traffic through technical improvements, useful content and a search-ready website.</p><ul class="b4u-stack-points"><li>Website audits, keyword &amp; intent research</li><li>Technical and on-page SEO, content structure</li><li>Local visibility, internal links &amp; clear reporting</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>">Explore SEO4U <span aria-hidden="true">↗</span></a></div>
-          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-search-card"><div class="stack-search-field"><span>⌕</span> services near me <b>Search</b></div><div class="stack-search-result"><i>1</i><span><b>Your Business — Official Website</b><small>Clear answers · Useful content · Easy enquiry</small></span></div><div class="stack-search-result"><i>2</i><span><b>Business directory</b><small>Company profile and services</small></span></div><div class="stack-chart"><small>Visibility trend</small><div><i style="--bar:34%"></i><i style="--bar:48%"></i><i style="--bar:43%"></i><i style="--bar:68%"></i><i style="--bar:58%"></i><i style="--bar:82%"></i><i style="--bar:96%"></i></div></div></div></div>
-        </article>
-        <article class="b4u-stack-card stack-social" id="stack-smo4u" aria-labelledby="stack-smo-title" style="--stack-index:3">
-          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 04 <i>/ Brand engagement</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.1-8.8 11-8.8 11S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></span><h3 id="stack-smo-title">SMO4U</h3></div><strong class="b4u-stack-tagline">Strengthen your social presence.</strong><p>Improve your brand presence, content consistency and engagement across social channels with a planned, business-led approach.</p><ul class="b4u-stack-points"><li>Social strategy, profile optimisation &amp; planning</li><li>Content calendar and brand consistency</li><li>Community engagement and performance reporting</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>">Explore SMO4U <span aria-hidden="true">↗</span></a></div>
-          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-social-card"><div class="stack-social-top"><b>Social workspace</b><span>Content plan</span></div><div class="stack-social-art"></div><b class="stack-social-caption">A clearer story for your brand.</b><div class="stack-social-line"></div><div class="stack-social-line short"></div><div class="stack-social-stats"><span>♥ 248</span><span>◌ 36</span><span>↗ 18</span></div><div class="stack-social-pill">Consistent &amp; recognisable</div></div></div>
-        </article>
-        <article class="b4u-stack-card stack-marketing" id="stack-marketing4u" aria-labelledby="stack-marketing-title" style="--stack-index:4">
-          <div class="b4u-stack-card-copy"><span class="b4u-stack-index">Service 05 <i>/ Lead nurture</i></span><div class="b4u-stack-title-row"><span class="b4u-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><h3 id="stack-marketing-title">Marketing4U</h3></div><strong class="b4u-stack-tagline">Nurture leads into customers.</strong><p>Use targeted and automated email communication to engage prospects and existing customers — with consent, relevance and clear reporting.</p><ul class="b4u-stack-points"><li>Email strategy, newsletters &amp; nurture sequences</li><li>Audience segmentation and automation workflows</li><li>Consent management and campaign reporting</li></ul><a class="b4u-stack-link" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>">Explore Marketing4U <span aria-hidden="true">↗</span></a></div>
-          <div class="b4u-stack-art" aria-hidden="true"><div class="stack-email-card"><div class="stack-email-top"><span>✉</span><b>Marketing4U Campaign Studio</b></div><div class="stack-email-body"><small>A useful update for your customers</small><div class="stack-email-banner"><b>Stay connected with what matters.</b><i></i><i></i><span>Learn more</span></div><div class="stack-email-metrics"><span><small>Audience</small><b>Engaged leads</b></span><span><small>Sequence</small><b>Welcome flow</b></span></div></div></div><div class="stack-email-float">Relevant by design <span>Consent-first communication</span></div></div>
-        </article>
-      </div>
-      <p class="b4u-stack-endnote">Built around your customers. Connected to your business goals.</p>
+  <section class="b4u-service-stack b4u-services-stack" id="b4u-services-stack" aria-labelledby="b4u-service-stack-title">
+    <div class="container b4u-stack-heading">
+      <span class="b4u-outcomes-eyebrow"><span aria-hidden="true"></span>One connected growth system</span>
+      <h2 id="b4u-service-stack-title">Five services. One stronger customer journey.</h2>
+      <p>Scroll to explore how each part moves your business forward.</p>
     </div>
+    <div class="b4u-stack-track"><svg class="b4u-services-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><symbol id="b4u-svc-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.2 5.2 0 0 0-7.4 0L12 7.2l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 22l8.8-8.8a5.2 5.2 0 0 0 0-7.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="b4u-svc-i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="b4u-svc-i-seo" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 5 5M8 12l2-3 2 2 3-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="b4u-svc-i-social" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.7 10.5 6.6-3M8.7 13.5l6.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol><symbol id="b4u-svc-i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol><symbol id="b4u-svc-i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h.5a5.5 5.5 0 0 1 5.5 5.5V20M16 5.2a3.2 3.2 0 0 1 0 6.1M17 13a5.5 5.5 0 0 1 3.5 5.1V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="b4u-svc-i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h5M8 16h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="b4u-svc-i-whatsapp" viewBox="0 0 24 24"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.5-4.7a8.4 8.4 0 1 1 15.9-4.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 7.6c.3-.4.7-.3.9.1l.8 1.7c.1.3.1.5-.1.8l-.5.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.1l1.7.8c.4.2.5.6.2 1-.5.8-1.3 1.2-2.2 1-2.8-.7-5.5-3.3-6.2-6.1-.2-.8.2-1.6 1.1-2.1Z" fill="currentColor"/></symbol></defs></svg>
+<section data-stack-index="0" style="--stack-index:0" class="service-section" id="b4u-service-website4u" aria-labelledby="b4u-service-website4u-title">
+    <div class="container service-layout" data-sticky-pair>
+      <div class="service-content reveal">
+        <div class="service-index">Service 01 / Digital foundation</div>
+        <div class="service-name"><span class="icon-box"><svg aria-hidden="true"><use href="#b4u-svc-i-web"/></svg></span><h2 id="b4u-service-website4u-title">Website4U</h2></div>
+        <span class="service-tagline">Websites built for business growth.</span>
+        <p class="service-description">Fast, mobile-first websites that explain what you do, earn trust quickly and make it easy for the right customers to contact you.</p>
+        <h3 class="capability-title">What’s included</h3>
+        <ul class="capability-list">
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Business &amp; corporate websites</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Landing pages</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>E-commerce websites</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Website redesign</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Mobile-responsive development</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Performance optimisation</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Analytics integration</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Lead-generation forms</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>WhatsApp integration</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>SEO-ready architecture</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Website maintenance</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Domain &amp; hosting guidance</li>
+        </ul>
+        <div class="service-benefit"><svg aria-hidden="true"><use href="#b4u-svc-i-target"/></svg><span><strong>Business benefit:</strong> stronger credibility, a better mobile experience, faster enquiries and a stronger foundation for search visibility.</span></div>
+        <div class="service-actions"><a class="btn btn-primary" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">Build My Website <svg aria-hidden="true"><use href="#b4u-svc-i-arrow-up-right"/></svg></a><a class="btn btn-secondary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Request Website Quote</a></div>
+      </div>
+      <div class="service-visual reveal" style="--delay:100ms">
+        <div class="visual-halo"></div>
+        <div class="website-composition" aria-hidden="true">
+          <div class="browser-card">
+            <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address"></span></div>
+            <div class="browser-body"><div class="browser-copy"><span></span><h4></h4><h4></h4><p></p><p></p><div class="browser-button"></div></div><div class="browser-art"></div></div>
+          </div>
+          <div class="floating-card website-speed"><strong>Mobile-first</strong><span>Fast, responsive experience</span></div>
+          <div class="floating-card website-code"><svg><use href="#b4u-svc-i-code"/></svg><span><strong>SEO-ready</strong><span>Clean, maintainable structure</span></span></div>
+        </div>
+        <div class="visual-caption"><span></span>Illustrative website composition</div>
+      </div>
+    </div>
+  </section>
+<section data-stack-index="1" style="--stack-index:1" class="service-section service-section--reverse" id="b4u-service-whatsapp4u" data-whatsapp-demo aria-labelledby="b4u-service-whatsapp4u-title">
+    <div class="container service-layout" data-sticky-pair>
+      <div class="service-content reveal">
+        <div class="service-index">Service 02 / Customer conversation</div>
+        <div class="service-name"><span class="icon-box"><svg aria-hidden="true"><use href="#b4u-svc-i-whatsapp"/></svg></span><h2 id="b4u-service-whatsapp4u-title">WhatsApp4U</h2></div>
+        <span class="service-tagline">Turn conversations into business.</span>
+        <p class="service-description">Connect customer enquiries, sales, notifications and support through the WhatsApp Business Platform — with organised follow-up instead of scattered chats.</p>
+        <h3 class="capability-title">What we can set up</h3>
+        <ul class="capability-list">
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>WhatsApp Business Platform setup</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Enquiry entry points</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Customer notifications</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Sales &amp; support conversations</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Multi-user workflows</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>CRM &amp; form integrations</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Consent-aware messaging</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Ongoing optimisation</li>
+        </ul>
+        <div class="service-benefit"><svg aria-hidden="true"><use href="#b4u-svc-i-message"/></svg><span><strong>Business benefit:</strong> faster responses, clearer ownership of enquiries and a more convenient channel for customers.</span></div>
+        <div class="service-actions"><a class="btn btn-primary" href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>">Explore WhatsApp4U <svg aria-hidden="true"><use href="#b4u-svc-i-arrow-up-right"/></svg></a><a class="btn btn-secondary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Request WhatsApp Consultation</a></div>
+      </div>
+      <div class="service-visual reveal" style="--delay:100ms">
+        <div class="visual-halo"></div>
+        <div class="whatsapp-composition b4u-wa-demo" data-wa-demo>
+          <div class="chat-card">
+            <div class="chat-head"><span class="chat-avatar"><svg><use href="#b4u-svc-i-whatsapp"/></svg></span><span><strong>Build4U Conversations</strong><span>Typically replies promptly</span></span><span class="chat-status">Connected</span></div>
+            <div class="chat-body" data-wa-chat aria-live="polite" aria-label="WhatsApp conversation preview"><div class="chat-bubble" data-wa-step="0">Hi, I’d like to know more about your services.<small>10:24 AM</small></div><div class="chat-bubble chat-bubble--out" data-wa-step="1">Hello! Happy to help. What would you like to achieve?<small>10:24 AM ✓✓</small></div><div class="chat-bubble" data-wa-step="2">We need a new website and help with enquiries.<small>10:25 AM</small></div><div class="chat-bubble chat-bubble--out" data-wa-step="3">Great — let’s arrange a quick discovery call.<small>10:25 AM ✓✓</small></div></div>
+            <div class="b4u-wa-typing" data-wa-typing aria-hidden="true"><i></i><i></i><i></i><span>Build4U is replying</span></div>
+            <div class="chat-input"><span>Type a message…</span><span><svg><use href="#b4u-svc-i-arrow-right"/></svg></span></div><button type="button" class="b4u-wa-replay" data-wa-replay>Replay 9-second conversation</button><div class="b4u-wa-timer" aria-hidden="true"><span data-wa-progress></span></div>
+          </div>
+          <div class="whatsapp-orb"><svg><use href="#b4u-svc-i-whatsapp"/></svg></div>
+          <div class="floating-card automation-card"><strong>Follow-up workflow</strong><div class="automation-row"><i></i>Enquiry received</div><div class="automation-row"><i></i>Assigned to team member</div><div class="automation-row"><i></i>Customer updated</div></div>
+        </div>
+        <div class="visual-caption"><span></span>Illustrative conversation workflow</div>
+        <a class="b4u-wa-live-link" href="https://wa.me/917007607191?text=Hi%2C%20I%27d%20like%20to%20explore%20WhatsApp4U." target="_blank" rel="noopener noreferrer">Start a real WhatsApp chat <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+<section data-stack-index="2" style="--stack-index:2" class="service-section" id="b4u-service-seo4u" aria-labelledby="b4u-service-seo4u-title">
+    <div class="container service-layout" data-sticky-pair>
+      <div class="service-content reveal">
+        <div class="service-index">Service 03 / Organic discovery</div>
+        <div class="service-name"><span class="icon-box"><svg aria-hidden="true"><use href="#b4u-svc-i-seo"/></svg></span><h2 id="b4u-service-seo4u-title">SEO4U</h2></div>
+        <span class="service-tagline">Get found when customers search.</span>
+        <p class="service-description">Build sustainable organic visibility and attract qualified search traffic through technical improvements, useful content and a search-ready website.</p>
+        <h3 class="capability-title">What we focus on</h3>
+        <ul class="capability-list">
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Website &amp; SEO audits</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Keyword &amp; intent research</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Technical SEO</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>On-page optimisation</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Content structure</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Local search visibility</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Internal linking</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Performance &amp; reporting</li>
+        </ul>
+        <div class="service-benefit"><svg aria-hidden="true"><use href="#b4u-svc-i-shield"/></svg><span><strong>Our promise:</strong> honest SEO work and clear reporting — never a guaranteed ranking or search result.</span></div>
+        <div class="service-actions"><a class="btn btn-primary" href="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>">Get My SEO Audit <svg aria-hidden="true"><use href="#b4u-svc-i-arrow-up-right"/></svg></a><a class="btn btn-secondary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Discuss SEO Goals</a></div>
+      </div>
+      <div class="service-visual reveal" style="--delay:100ms">
+        <div class="visual-halo"></div>
+        <div class="seo-composition" aria-hidden="true">
+          <div class="search-card">
+            <div class="search-field"><svg><use href="#b4u-svc-i-search"/></svg><span>professional manufacturing company</span><span>Search</span></div>
+            <div class="search-results"><div class="search-result"><span class="search-rank">1</span><span><strong>Your Business — Official Website</strong><span>Clear product capabilities · Enquiry form · WhatsApp</span></span></div><div class="search-result"><span class="search-rank">2</span><span><strong>Industry Directory Listing</strong><span>Company profile and product categories</span></span></div><div class="search-result"><span class="search-rank">3</span><span><strong>Helpful Industry Resource</strong><span>Buyer guide and supplier information</span></span></div></div>
+          </div>
+          <div class="seo-orbit"><svg><use href="#b4u-svc-i-seo"/></svg></div>
+          <div class="seo-bars"><div class="seo-bars-head"><span>Visibility trend</span><strong>Improving</strong></div><div class="seo-bar-chart"><span class="seo-bar" style="height:28%;--bar-delay:.1s"></span><span class="seo-bar" style="height:42%;--bar-delay:.2s"></span><span class="seo-bar" style="height:36%;--bar-delay:.3s"></span><span class="seo-bar" style="height:58%;--bar-delay:.4s"></span><span class="seo-bar" style="height:52%;--bar-delay:.5s"></span><span class="seo-bar" style="height:76%;--bar-delay:.6s"></span><span class="seo-bar" style="height:92%;--bar-delay:.7s"></span></div></div>
+        </div>
+        <div class="visual-caption"><span></span>Illustrative search visibility interface</div>
+      </div>
+    </div>
+  </section>
+<section data-stack-index="3" style="--stack-index:3" class="service-section service-section--reverse" id="b4u-service-smo4u" aria-labelledby="b4u-service-smo4u-title">
+    <div class="container service-layout" data-sticky-pair>
+      <div class="service-content reveal">
+        <div class="service-index">Service 04 / Brand engagement</div>
+        <div class="service-name"><span class="icon-box"><svg aria-hidden="true"><use href="#b4u-svc-i-social"/></svg></span><h2 id="b4u-service-smo4u-title">SMO4U</h2></div>
+        <span class="service-tagline">Strengthen your social presence.</span>
+        <p class="service-description">Improve your brand presence, content consistency and engagement across social channels with a planned, business-led approach.</p>
+        <h3 class="capability-title">What we can manage</h3>
+        <ul class="capability-list">
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Social media strategy</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Profile optimisation</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Content planning</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Content calendar</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Brand consistency</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Community engagement</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Performance reporting</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Ongoing optimisation</li>
+        </ul>
+        <div class="service-benefit"><svg aria-hidden="true"><use href="#b4u-svc-i-heart"/></svg><span><strong>Business benefit:</strong> a more recognisable brand, a consistent presence and more opportunities for meaningful engagement.</span></div>
+        <div class="service-actions"><a class="btn btn-primary" href="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>">Improve My Social Presence <svg aria-hidden="true"><use href="#b4u-svc-i-arrow-up-right"/></svg></a><a class="btn btn-secondary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Request Social Media Review</a></div>
+      </div>
+      <div class="service-visual reveal" style="--delay:100ms">
+        <div class="visual-halo"></div>
+        <div class="social-composition" aria-hidden="true">
+          <div class="social-dashboard">
+            <div class="social-dashboard-head"><strong>Social workspace</strong><span>Content plan</span></div>
+            <div class="social-post"><div class="social-post-art"></div><div class="social-post-copy"><strong>A clearer story for your brand.</strong><p></p><p></p><div class="social-post-actions"><span><svg><use href="#b4u-svc-i-heart"/></svg>248</span><span><svg><use href="#b4u-svc-i-message"/></svg>36</span><span><svg><use href="#b4u-svc-i-arrow-up-right"/></svg>18</span></div></div></div>
+            <div class="social-metrics"><div class="social-metric"><span>Reach</span><strong>8.6k</strong></div><div class="social-metric"><span>Engagement</span><strong>6.8%</strong></div><div class="social-metric"><span>Profile visits</span><strong>316</strong></div></div>
+          </div>
+          <div class="engagement-ring"><strong>74%</strong></div>
+          <div class="content-calendar"><strong>Publishing schedule</strong><div class="calendar-grid"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span></div></div>
+        </div>
+        <div class="visual-caption"><span></span>Illustrative social media workspace</div>
+      </div>
+    </div>
+  </section>
+<section data-stack-index="4" style="--stack-index:4" class="service-section" id="b4u-service-marketing4u" aria-labelledby="b4u-service-marketing4u-title">
+    <div class="container service-layout" data-sticky-pair>
+      <div class="service-content reveal">
+        <div class="service-index">Service 05 / Lead nurture</div>
+        <div class="service-name"><span class="icon-box"><svg aria-hidden="true"><use href="#b4u-svc-i-email"/></svg></span><h2 id="b4u-service-marketing4u-title">Marketing4U</h2></div>
+        <span class="service-tagline">Nurture leads into customers.</span>
+        <p class="service-description">Use targeted and automated email communication to engage prospects and existing customers — with consent, relevance and clear reporting.</p>
+        <h3 class="capability-title">What we can deliver</h3>
+        <ul class="capability-list">
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Email strategy</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Newsletter campaigns</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Lead nurture sequences</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Audience segmentation</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Email template design</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Automation workflows</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Consent management</li>
+          <li><svg aria-hidden="true"><use href="#b4u-svc-i-check"/></svg>Campaign reporting</li>
+        </ul>
+        <div class="service-benefit"><svg aria-hidden="true"><use href="#b4u-svc-i-users"/></svg><span><strong>Business benefit:</strong> stay top-of-mind, nurture interest and encourage repeat business without manual follow-up.</span></div>
+        <div class="service-actions"><a class="btn btn-primary" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>">Start Email Marketing <svg aria-hidden="true"><use href="#b4u-svc-i-arrow-up-right"/></svg></a><a class="btn btn-secondary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Request Marketing Consultation</a></div>
+      </div>
+      <div class="service-visual reveal" style="--delay:100ms">
+        <div class="visual-halo"></div>
+        <div class="email-composition" aria-hidden="true">
+          <div class="email-window">
+            <div class="email-window-bar"><span></span><span></span><span></span><strong>Marketing4U Campaign Studio</strong></div>
+            <div class="email-body"><div class="email-subject"><svg><use href="#b4u-svc-i-email"/></svg>A useful update for your customers</div><div class="email-canvas"><div class="email-hero"><span></span><strong>Stay connected with what matters.</strong><p></p><p></p><div class="email-hero-button"></div></div><div class="email-side"><div class="email-side-card"><span>Audience</span><strong>Engaged leads</strong></div><div class="email-side-card"><span>Sequence</span><strong>Welcome flow</strong></div><div class="email-side-card"><span>Status</span><strong>Ready to send</strong></div></div></div></div>
+          </div>
+          <div class="email-flow"><span class="flow-node"><i><svg><use href="#b4u-svc-i-users"/></svg></i>New lead</span><span class="flow-line"></span><span class="flow-node"><i><svg><use href="#b4u-svc-i-mail"/></svg></i>Welcome email</span><span class="flow-line"></span><span class="flow-node"><i><svg><use href="#b4u-svc-i-message"/></svg></i>Follow-up</span></div>
+          <div class="floating-card email-float"><strong>Nurture</strong><span>Relevant, consent-based communication</span></div>
+        </div>
+        <div class="visual-caption"><span></span>Illustrative email campaign interface</div>
+      </div>
+    </div>
+  </section>
+    </div>
+    <p class="b4u-stack-endnote">Built around your customers. Connected to your business goals.</p>
   </section>
 
   <section id="home-service-suite" class="section b4u-addition b4u-suite" aria-labelledby="home-service-suite-title">
