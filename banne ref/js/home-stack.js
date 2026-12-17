@@ -1,98 +1,102 @@
 (() => {
   'use strict';
 
-  const demo = document.querySelector('[data-whatsapp-demo]');
+  const demo = document.querySelector('[data-wa-demo]');
   if (!demo) return;
 
-  const messages = [...demo.querySelectorAll('[data-chat-step]')];
-  const typing = demo.querySelector('[data-chat-typing]');
-  const progress = demo.querySelector('[data-chat-progress]');
-  const replay = demo.querySelector('[data-chat-replay]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const totalDuration = 9000;
+  const messages = [...demo.querySelectorAll('[data-wa-step]')];
+  const typing = demo.querySelector('[data-wa-typing]');
+  const progress = demo.querySelector('[data-wa-progress]');
+  const replay = demo.querySelector('[data-wa-replay]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 9000;
   const events = [
-    { at: 0, show: 0 },
-    { at: 1050, typing: true },
-    { at: 2200, typing: false, show: 1 },
-    { at: 3600, typing: true },
-    { at: 4750, typing: false, show: 2 },
-    { at: 5650, typing: true },
-    { at: 6700, typing: false, show: 3 },
-    { at: 7850, show: 4 },
+    { time: 0, message: 0 },
+    { time: 900, typing: true },
+    { time: 1550, typing: false, message: 1 },
+    { time: 2900, typing: true },
+    { time: 3550, typing: false, message: 2 },
+    { time: 4900, typing: true },
+    { time: 5550, typing: false, message: 3 },
   ];
   let timers = [];
-  let cycleTimer = 0;
+  let cycle = 0;
   let frame = 0;
-  let started = false;
   let visible = false;
-  let startedAt = 0;
+  let hasPlayed = false;
+  let startTime = 0;
 
-  const clearTimers = () => {
+  const cancel = () => {
     timers.forEach(window.clearTimeout);
     timers = [];
-    window.clearTimeout(cycleTimer);
+    window.clearTimeout(cycle);
     window.cancelAnimationFrame(frame);
   };
 
   const reset = () => {
-    clearTimers();
+    cancel();
     messages.forEach((message) => message.classList.remove('is-visible'));
     typing?.classList.remove('is-visible');
-    demo.classList.remove('is-running');
     if (progress) progress.style.transform = 'scaleX(0)';
+    demo.classList.remove('is-running');
   };
 
-  const showEvent = (event) => {
-    if (typeof event.typing === 'boolean') typing?.classList.toggle('is-visible', event.typing);
-    if (Number.isInteger(event.show)) messages[event.show]?.classList.add('is-visible');
-  };
-
-  const animateProgress = (now) => {
+  const updateProgress = (now) => {
     if (!visible || !demo.classList.contains('is-running')) return;
-    const elapsed = Math.min(now - startedAt, totalDuration);
-    if (progress) progress.style.transform = `scaleX(${elapsed / totalDuration})`;
-    if (elapsed < totalDuration) frame = requestAnimationFrame(animateProgress);
+    const elapsed = Math.min(now - startTime, duration);
+    if (progress) progress.style.transform = `scaleX(${elapsed / duration})`;
+    if (elapsed < duration) frame = window.requestAnimationFrame(updateProgress);
   };
 
   const play = (manual = false) => {
     reset();
     if (!visible && !manual) return;
-    started = true;
-    demo.classList.add('is-running');
-    if (reduceMotion.matches) {
+    hasPlayed = true;
+    demo.classList.add('is-enhanced', 'is-running');
+    if (reducedMotion.matches) {
       messages.forEach((message) => message.classList.add('is-visible'));
       if (progress) progress.style.transform = 'scaleX(1)';
       return;
     }
-    startedAt = performance.now();
-    events.forEach((event) => timers.push(window.setTimeout(() => showEvent(event), event.at)));
-    frame = requestAnimationFrame(animateProgress);
-    cycleTimer = window.setTimeout(() => {
+    startTime = performance.now();
+    events.forEach((event) => {
+      timers.push(window.setTimeout(() => {
+        if (typeof event.typing === 'boolean') typing?.classList.toggle('is-visible', event.typing);
+        if (Number.isInteger(event.message)) messages[event.message]?.classList.add('is-visible');
+      }, event.time));
+    });
+    frame = window.requestAnimationFrame(updateProgress);
+    cycle = window.setTimeout(() => {
       if (visible) play();
       else reset();
-    }, totalDuration);
+    }, duration);
   };
 
-  const observer = new IntersectionObserver((entries) => {
-    visible = entries.some((entry) => entry.isIntersecting);
-    if (visible && !started) play();
-    if (!visible && started) {
-      reset();
-      started = false;
-    }
-  }, { threshold: 0.32 });
-  observer.observe(demo);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible && !hasPlayed) play();
+      if (!visible && hasPlayed) {
+        reset();
+        hasPlayed = false;
+      }
+    }, { threshold: 0.18 });
+    observer.observe(demo);
+  } else {
+    visible = true;
+    play();
+  }
 
   replay?.addEventListener('click', () => {
     if (!visible) {
-      demo.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
-      window.setTimeout(() => play(true), reduceMotion.matches ? 0 : 350);
+      demo.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      window.setTimeout(() => play(true), reducedMotion.matches ? 0 : 350);
       return;
     }
     play(true);
   });
 
-  reduceMotion.addEventListener?.('change', () => {
+  reducedMotion.addEventListener?.('change', () => {
     if (visible) play(true);
   });
 })();
