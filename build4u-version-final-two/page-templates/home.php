@@ -91,19 +91,19 @@ get_header();
           </defs>
           <g class="layer-back" aria-hidden="true">
             <path id="conn-seo" class="conn" d="M430 255 C380 255 340 230 290 230"/>
-            <path id="conn-web" class="conn" d="M430 255 C380 255 340 280 290 280"/>
+            <path id="conn-smo" class="conn" d="M430 255 C380 255 340 280 290 280"/>
             <path id="conn-mkt" class="conn" d="M670 255 C720 255 760 230 810 230"/>
             <path id="conn-wa" class="conn" d="M670 255 C720 255 760 280 810 280"/>
-            <path id="conn-smo" class="conn conn--vertical" d="M550 210 L550 120"/>
+            <path id="conn-web" class="conn conn--vertical" d="M550 210 L550 120"/>
             <path id="conn-suite" class="conn conn--vertical" d="M550 300 L550 390"/>
-            <circle class="pulse-dot" r="4" data-path="conn-seo"/><circle class="pulse-dot" r="4" data-path="conn-web"/>
+            <circle class="pulse-dot" r="4" data-path="conn-seo"/><circle class="pulse-dot" r="4" data-path="conn-smo"/>
             <circle class="pulse-dot" r="4" data-path="conn-mkt"/><circle class="pulse-dot" r="4" data-path="conn-wa"/>
-            <circle class="pulse-dot" r="4" data-path="conn-smo"/><circle class="pulse-dot" r="4" data-path="conn-suite"/>
+            <circle class="pulse-dot" r="4" data-path="conn-web"/><circle class="pulse-dot" r="4" data-path="conn-suite"/>
           </g>
           <g class="layer-particles" id="particleLayer" aria-hidden="true"></g>
           <circle class="hub-glow" cx="550" cy="255" r="132" fill="url(#gGlow)"/>
-          <g class="node node--top" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-title="SMO4U" data-detail="Build a consistent social presence that keeps your brand visible and memorable." data-link="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" data-cta="Explore social growth">
-            <rect x="485" y="99" width="130" height="42" rx="14"/><use href="#i-globe" x="500" y="109" width="22" height="22" class="node-icon"/><text class="node-label" x="530" y="122">SMO4U</text>
+          <g class="node node--top" data-node="web" tabindex="0" role="button" aria-label="Website4U: high-converting digital presence" data-title="Website4U" data-detail="A fast, mobile-first website that makes your value clear and turns visits into enquiries." data-link="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>" data-cta="Explore Website4U">
+            <rect x="472" y="99" width="156" height="42" rx="14"/><use href="#i-web" x="484" y="109" width="22" height="22" class="node-icon"/><text class="node-label" x="512" y="122">Website4U</text>
           </g>
           <g class="layer-hub">
             <rect class="hub-rect" x="440" y="200" width="220" height="110" rx="22"/>
@@ -115,9 +115,9 @@ get_header();
             <rect x="70" y="194" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="204" width="52" height="52" rx="15"/><use href="#i-search" x="99" y="217" width="26" height="26" class="node-icon"/>
             <text class="node-title" x="154" y="224">SEO4U</text><text class="node-desc" x="154" y="244">organic search &amp;</text><text class="node-desc" x="154" y="258">rankings</text>
           </g>
-          <g class="node node--service" data-node="web" tabindex="0" role="button" aria-label="Website4U: high-converting digital presence" data-title="Website4U" data-detail="A fast, mobile-first website that makes your value clear and turns visits into enquiries." data-link="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>" data-cta="Explore Website4U">
-            <rect x="70" y="284" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="294" width="52" height="52" rx="15"/><use href="#i-web" x="99" y="307" width="26" height="26" class="node-icon"/>
-            <text class="node-title" x="154" y="314">WEBSITE4U</text><text class="node-desc" x="154" y="334">high-converting digital</text><text class="node-desc" x="154" y="348">presence</text>
+          <g class="node node--service" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-title="SMO4U" data-detail="Build a consistent social presence that keeps your brand visible and memorable." data-link="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" data-cta="Explore social growth">
+            <rect x="70" y="284" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="294" width="52" height="52" rx="15"/><use href="#i-social" x="99" y="307" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="154" y="314">SMO4U</text><text class="node-desc" x="154" y="334">social media optimization</text><text class="node-desc" x="154" y="348">&amp; brand visibility</text>
           </g>
           <g class="node node--service" data-node="mkt" tabindex="0" role="button" aria-label="Marketing4U: smarter campaigns and better results" data-title="Marketing4U" data-detail="Create smarter, consent-aware campaigns that nurture prospects and customers." data-link="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" data-cta="Explore Marketing4U">
             <rect x="810" y="194" width="220" height="72" rx="17"/><rect class="node-icon-bg node-icon-bg--green" x="826" y="204" width="52" height="52" rx="15"/><use href="#i-target" x="839" y="217" width="26" height="26" class="node-icon"/>
@@ -144,12 +144,12 @@ get_header();
           <circle r="4"><animateMotion dur="4s" begin="-2.2s" repeatCount="indefinite"><mpath href="#mobile-wa-flow"/></animateMotion></circle>
           <circle r="4"><animateMotion dur="3.2s" begin="-.5s" repeatCount="indefinite"><mpath href="#mobile-suite-flow"/></animateMotion></circle>
         </svg>
-        <div class="mobile-system-pill"><svg><use href="#i-social"/></svg><strong>SMO4U</strong></div>
+        <div class="mobile-system-pill"><svg><use href="#i-web"/></svg><strong>Website4U</strong></div>
         <div class="mobile-system-hub"><svg><use href="#i-chart"/></svg><span><strong>Your Business</strong><small>every lead, one brain</small></span></div>
         <div class="mobile-system-services">
           <div class="mobile-service-node"><span><svg><use href="#i-search"/></svg></span><b>SEO4U</b><small>organic search &amp; rankings</small></div>
           <div class="mobile-service-node"><span><svg><use href="#i-target"/></svg></span><b>Marketing4U</b><small>smarter campaigns, better results</small></div>
-          <div class="mobile-service-node"><span><svg><use href="#i-web"/></svg></span><b>Website4U</b><small>high-converting digital presence</small></div>
+          <div class="mobile-service-node"><span><svg><use href="#i-social"/></svg></span><b>SMO4U</b><small>social media &amp; brand visibility</small></div>
           <div class="mobile-service-node"><span><svg><use href="#i-chat"/></svg></span><b>WhatsApp4U</b><small>automated chat &amp; leads</small></div>
         </div>
         <div class="mobile-system-suite"><span class="mobile-suite-icons"><svg><use href="#i-whatsapp"/></svg><svg><use href="#i-check"/></svg><svg><use href="#i-star"/></svg></span><span><strong>5 IN 1 SOLUTION</strong><small>all connected in one unified ecosystem</small></span></div>
