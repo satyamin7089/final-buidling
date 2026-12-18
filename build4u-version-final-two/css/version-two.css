@@ -157,7 +157,7 @@ body:has(#main.b4u-final-content) .footer-grid,body:has(#main.b4u-final-content)
 #main.b4u-final-content .hero-ctas .btn{min-height:48px;padding-inline:22px;border-radius:999px;font-size:.93rem}
 #main.b4u-final-content .hero-ctas .btn-primary{background:linear-gradient(135deg,#007BFF,#0056D2)!important;color:#fff!important;box-shadow:0 8px 24px rgba(0,112,240,.25),inset 0 1px rgba(255,255,255,.28)!important}
 #main.b4u-final-content .hero-ctas .btn-ghost{padding-inline:22px;background:rgba(255,255,255,.72);color:#0B1626;box-shadow:0 10px 24px -18px rgba(11,22,38,.35),inset 0 1px #fff}
-#main.b4u-final-content .command-zone{display:block;width:100%;margin:clamp(24px,3vw,34px) auto 0;padding:0}
+#main.b4u-final-content .command-zone{display:block;width:100%;margin:clamp(12px,1vw,16px) auto 0;padding:0}
 #main.b4u-final-content .diagram-col{width:100%;min-width:0}
 #main.b4u-final-content .diagram-wrap{position:relative;width:100%;max-width:var(--v2-content);margin-inline:auto;perspective:none}
 #main.b4u-final-content .diagram{width:100%;max-width:var(--v2-content);min-width:0;margin-inline:auto;transform:none;will-change:transform}
@@ -215,7 +215,7 @@ body:has(#main.b4u-final-content) .footer-grid,body:has(#main.b4u-final-content)
  #main.b4u-final-content .hero-head .lead{max-width:none;font-size:16px;line-height:1.55;margin-bottom:18px}
  #main.b4u-final-content .hero-ctas{gap:10px}
  #main.b4u-final-content .hero-ctas .btn{min-height:46px;padding-inline:16px;font-size:.84rem}
- #main.b4u-final-content .command-zone{margin-top:24px}
+ #main.b4u-final-content .command-zone{margin-top:10px}
  #main.b4u-final-content .diagram{display:none}
  #main.b4u-final-content .diagram-mobile{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:44px 82px 162px 66px;gap:10px;width:100%;max-width:460px;min-height:384px;margin-inline:auto;isolation:isolate}
  #main.b4u-final-content .mobile-flow-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
