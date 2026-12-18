@@ -53,22 +53,23 @@
     { key: 'seo', cx: 180, cy: 230, path: 'conn-seo' },
     { key: 'web', cx: 550, cy: 120, path: 'conn-web' },
     { key: 'mkt', cx: 920, cy: 230, path: 'conn-mkt' },
-    { key: 'wa', cx: 920, cy: 280, path: 'conn-wa' },
-    { key: 'smo', cx: 180, cy: 320, path: 'conn-smo' },
-    { key: 'suite', cx: 550, cy: 390, path: 'conn-suite' }
+    { key: 'wa', cx: 920, cy: 338, path: 'conn-wa' },
+    { key: 'smo', cx: 180, cy: 338, path: 'conn-smo' },
+    { key: 'suite', cx: 550, cy: 388, path: 'conn-suite' }
   ];
   $$('.pulse-dot').forEach((dot, index) => {
     const path = document.getElementById(dot.dataset.path);
     if (!path || !path.getTotalLength) return;
     const length = path.getTotalLength();
-    const start = path.getPointAtLength(length);
+    const forward = dot.dataset.path === 'conn-suite';
+    const start = path.getPointAtLength(forward ? 0 : length);
     dot.setAttribute('cx', start.x);
     dot.setAttribute('cy', start.y);
     const progress = { t: 0 };
     gsap.to(progress, {
       t: 1, duration: 2.6 + (index % 3) * 0.35, repeat: -1, delay: index * 0.42, ease: 'none',
       onUpdate: () => {
-        const point = path.getPointAtLength((1 - progress.t) * length);
+        const point = path.getPointAtLength((forward ? progress.t : 1 - progress.t) * length);
         dot.setAttribute('cx', point.x);
         dot.setAttribute('cy', point.y);
       },
@@ -90,15 +91,16 @@
         const path = routes[Math.floor(Math.random() * routes.length)];
         if (!path) return;
         const length = path.getTotalLength();
+        const forward = path.id === 'conn-suite';
         const progress = { t: 0 };
-        const point = path.getPointAtLength(length);
+        const point = path.getPointAtLength(forward ? 0 : length);
         particle.setAttribute('cx', point.x);
         particle.setAttribute('cy', point.y);
         gsap.to(particle, { opacity: .7, duration: .2 });
         gsap.to(progress, {
           t: 1, duration: 1.8 + Math.random() * 1.3, ease: 'power1.inOut',
           onUpdate: () => {
-            const current = path.getPointAtLength((1 - progress.t) * length);
+            const current = path.getPointAtLength((forward ? progress.t : 1 - progress.t) * length);
             particle.setAttribute('cx', current.x);
             particle.setAttribute('cy', current.y);
           },
