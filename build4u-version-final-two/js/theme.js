@@ -167,6 +167,14 @@
       document.body.classList.remove('modal-open'); previousFocus?.focus({ preventScroll: true });
     };
     modal.inert = true;
+    const open = (trigger) => {
+      previousFocus = trigger;
+      modal.classList.add('show', 'open');
+      modal.setAttribute('aria-hidden', 'false');
+      modal.inert = false;
+      document.body.classList.add('modal-open');
+      $('.modal-x', modal)?.focus({ preventScroll: true });
+    };
     $$('.modal-x', modal).forEach((button) => button.addEventListener('click', close));
     modal.addEventListener('click', (event) => { if (event.target === modal) close(); });
     document.addEventListener('keydown', (event) => {
@@ -178,13 +186,13 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     });
+    $$('a[href="#contact"]').forEach((link) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      open(link);
+    }));
     $$('.nav-cta-desktop, .hero-ctas .btn, .center-cta .btn, .btn-primary').forEach((button) => {
       if (button.closest('.modal-bg') || button.matches('a') || button.type === 'submit') return;
-      button.addEventListener('click', () => {
-        previousFocus = button;
-        modal.classList.add('show', 'open'); modal.setAttribute('aria-hidden', 'false'); modal.inert = false;
-        document.body.classList.add('modal-open'); $('.modal-x', modal)?.focus({ preventScroll: true });
-      });
+      button.addEventListener('click', () => open(button));
     });
     $('form', modal)?.addEventListener('submit', (event) => {
       event.preventDefault();

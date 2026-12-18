@@ -87,7 +87,7 @@ ob_start();
 </div>
 
 <?php if ( build4u_current_page() ) : ?>
-<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-hidden="true">
+<div class="modal-bg" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-hidden="true">
   <div class="modal">
     <button class="modal-x" aria-label="Close"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
     <h3 id="contact-title">

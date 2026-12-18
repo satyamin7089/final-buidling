@@ -72,7 +72,7 @@ get_header();
                 >Get Your Free Growth Audit
                 <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
               ></a>
-              <a href="#problem" class="btn btn-ghost"
+              <a href="#pillars-title" class="btn btn-ghost"
                 >See How It Connects
                 <svg aria-hidden="true"><use href="#i-arrow-d" /></svg
               ></a>

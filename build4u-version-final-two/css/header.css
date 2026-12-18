@@ -786,6 +786,7 @@ transition: opacity .24s var(--ease), visibility .24s, transform .34s var(--ease
     font-weight: 600;
   }
   .drawer-nav > a:not(.drawer-sub):hover { background: var(--surface-2); }
+  .drawer-chat {
     display: flex;
     align-items: center;
     justify-content: space-between;

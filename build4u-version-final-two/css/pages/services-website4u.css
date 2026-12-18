@@ -110,7 +110,7 @@
 #main.b4u-final-content .surface--dark{background:linear-gradient(145deg,rgba(17,46,94,.96),rgba(6,18,45,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--shadow-lg)}
 #main.b4u-final-content .grid-bg{background-image:url('../../assets/images/grid.svg');background-size:160px 160px}
 #main.b4u-final-content .noise{position:relative}
-#main.b4u-final-content .noise::after{content:'';position:absolute;inset:0;background:url('../assets/images/noise.svg');opacity:.16;mix-blend-mode:soft-light;pointer-events:none;border-radius:inherit}
+#main.b4u-final-content .noise::after{content:'';position:absolute;inset:0;background:url('../../assets/images/noise.svg');opacity:.16;mix-blend-mode:soft-light;pointer-events:none;border-radius:inherit}
 
 /* Header */
 #main.b4u-final-content .site-header{position:sticky;top:0;z-index:1000;padding:14px 0 0;transition:padding .3s ease}
@@ -367,7 +367,7 @@
 #main.b4u-final-content .tech-float-value small{color:#4eddb1;font-family:Inter,sans-serif;font-size:.48rem;letter-spacing:0}
 #main.b4u-final-content .tech-float-spark{display:flex;align-items:flex-end;gap:3px;height:28px;margin-top:8px}
 #main.b4u-final-content .tech-float-spark span{width:7px;border-radius:2px;background:linear-gradient(180deg,#5de5ff,#0096C7);box-shadow:0 0 8px rgba(62,191,255,.25)}
-#main.b4u-final-content .motion-paused *, #main.b4u-final-content .motion-paused *::before, #main.b4u-final-content .motion-paused *::after{animation-play-state:paused!important}
+body.motion-paused #main.b4u-final-content *, body.motion-paused #main.b4u-final-content *::before, body.motion-paused #main.b4u-final-content *::after{animation-play-state:paused!important}
 #main.b4u-final-content .tech-sample{position:absolute;right:4%;bottom:0;z-index:6;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(3,11,26,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 24px -14px #000;color:#6f8cb2;font-size:.55rem;backdrop-filter:blur(10px)}
 #main.b4u-final-content .tech-sample span{width:5px;height:5px;border-radius:50%;background:#5cdcff;box-shadow:0 0 8px #5cdcff}
 #main.b4u-final-content .motion-toggle{position:absolute;left:0;bottom:0;z-index:6;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:0;border-radius:999px;background:rgba(3,11,26,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);color:#6f8cb2;font-size:.55rem;backdrop-filter:blur(10px)}
