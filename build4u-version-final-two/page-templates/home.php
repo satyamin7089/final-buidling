@@ -80,289 +80,95 @@ get_header();
           </div>
 
           <div class="command-zone" id="commandZone">
-            <!-- LEFT RAIL (mirror of right rail) -->
-            <div class="rail rail--left">
-              <div class="card stat-card">
-                <div class="stat-inner">
-                  <div class="stat-num">
-                    <span data-count="500" data-suffix="+">0</span>
-                  </div>
-                  <div class="stat-label">
-                    leads captured daily across client systems
-                  </div>
-                </div>
-              </div>
-              <div class="card stat-card">
-                <div class="stat-inner">
-                  <div class="stat-num">
-                    <span data-count="60" data-prefix="<" data-suffix="s"
-                      >0</span
-                    >
-                  </div>
-                  <div class="stat-label">
-                    average auto follow-up response time
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- CENTER: living system diagram + ticker -->
-            <div class="diagram-col">
-              <div class="diagram-wrap" id="diagramWrap">
-                <div class="diagram" id="diagram">
-                  <svg
-                    viewBox="0 0 720 520"
-                    role="img"
-                    aria-label="Build4U CRM at the center, connected to Website4U, SEO4U, Marketing4U and WhatsApp4U"
-                  >
-                    <defs>
-                      <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#0096C7" />
-                        <stop offset="1" stop-color="#00D2FF" />
-                      </linearGradient>
-                      <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
-                        <stop
-                          offset="0"
-                          stop-color="#00D2FF"
-                          stop-opacity=".35"
-                        />
-                        <stop
-                          offset="1"
-                          stop-color="#00D2FF"
-                          stop-opacity="0"
-                        />
-                      </radialGradient>
-                      <filter
-                        id="fGlow"
-                        x="-60%"
-                        y="-60%"
-                        width="220%"
-                        height="220%"
-                      >
-                        <feGaussianBlur stdDeviation="6" result="b" />
-                        <feMerge>
-                          <feMergeNode in="b" />
-                          <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                      </filter>
-                    </defs>
-
-                    <!-- BACK LAYER: connection paths (node → hub) -->
-                    <g class="layer-back">
-                      <path
-                        id="conn-web"
-                        class="conn"
-                        d="M360 56 Q390 158 360 260"
-                      />
-                      <path
-                        id="conn-seo"
-                        class="conn"
-                        d="M94 260 Q196 230 360 260"
-                      />
-                      <path
-                        id="conn-mkt"
-                        class="conn"
-                        d="M626 260 Q524 230 360 260"
-                      />
-                      <path
-                        id="conn-wa"
-                        class="conn"
-                        d="M360 464 Q390 362 360 260"
-                      />
-                      <circle class="pulse-dot" r="4" data-path="conn-web" />
-                      <circle class="pulse-dot" r="4" data-path="conn-seo" />
-                      <circle class="pulse-dot" r="4" data-path="conn-mkt" />
-                      <circle class="pulse-dot" r="4" data-path="conn-wa" />
-                    </g>
-
-                    <!-- PARTICLES -->
-                    <g class="layer-particles" id="particleLayer"></g>
-
-                    <!-- MID LAYER: hub + service nodes -->
-                    <g class="layer-mid">
-                      <circle
-                        class="hub-glow"
-                        cx="360"
-                        cy="260"
-                        r="110"
-                        fill="url(#gGlow)"
-                      />
-                      <g class="layer-hub">
-                        <rect
-                          class="hub-rect"
-                          x="252"
-                          y="196"
-                          width="216"
-                          height="128"
-                          rx="20"
-                        />
-                        <g id="hubIcon">
-                          <use
-                            href="#i-orbit"
-                            x="348"
-                            y="220"
-                            width="24"
-                            height="24"
-                            class="hub-icon"
-                          />
-                        </g>
-                        <text class="hub-title" x="360" y="270">
-                          BUILD4U CRM
-                        </text>
-                        <text class="hub-sub" x="360" y="292">
-                          every lead, one brain
-                        </text>
-                      </g>
-                      <g class="layer-nodes">
-                        <g
-                          class="node"
-                          data-node="web"
-                          tabindex="0"
-                          role="button"
-                          aria-label="Website4U"
-                          data-tip="Custom-coded sites. No templates, no market plugins."
-                        >
-                          <rect
-                            x="286"
-                            y="24"
-                            width="148"
-                            height="64"
-                            rx="16"
-                          />
-                          <use
-                            href="#i-globe"
-                            x="302"
-                            y="46"
-                            width="20"
-                            height="20"
-                            class="node-icon"
-                          />
-                          <text class="node-label" x="330" y="56">
-                            Website4U
-                          </text>
-                        </g>
-                        <g
-                          class="node"
-                          data-node="seo"
-                          tabindex="0"
-                          role="button"
-                          aria-label="SEO4U"
-                          data-tip="Rank on Google where buyers are already searching."
-                        >
-                          <rect
-                            x="20"
-                            y="228"
-                            width="148"
-                            height="64"
-                            rx="16"
-                          />
-                          <use
-                            href="#i-chart"
-                            x="36"
-                            y="250"
-                            width="20"
-                            height="20"
-                            class="node-icon"
-                          />
-                          <text class="node-label" x="64" y="260">SEO4U</text>
-                        </g>
-                        <g
-                          class="node"
-                          data-node="mkt"
-                          tabindex="0"
-                          role="button"
-                          aria-label="Marketing4U"
-                          data-tip="Social + email that keeps your brand unforgettable."
-                        >
-                          <rect
-                            x="552"
-                            y="228"
-                            width="148"
-                            height="64"
-                            rx="16"
-                          />
-                          <use
-                            href="#i-mega"
-                            x="568"
-                            y="250"
-                            width="20"
-                            height="20"
-                            class="node-icon"
-                          />
-                          <text class="node-label" x="596" y="260">
-                            Marketing4U
-                          </text>
-                        </g>
-                        <g
-                          class="node"
-                          data-node="wa"
-                          tabindex="0"
-                          role="button"
-                          aria-label="WhatsApp4U"
-                          data-tip="Auto-replies, campaigns &amp; catalogs on WhatsApp."
-                        >
-                          <rect
-                            x="286"
-                            y="432"
-                            width="148"
-                            height="64"
-                            rx="16"
-                          />
-                          <use
-                            href="#i-chat"
-                            x="302"
-                            y="454"
-                            width="20"
-                            height="20"
-                            class="node-icon"
-                          />
-                          <text class="node-label" x="330" y="464">
-                            WhatsApp4U
-                          </text>
-                        </g>
-                      </g>
-                    </g>
-                  </svg>
-
-                </div>
-                <div class="diagram-tip" id="diagramTip" role="tooltip"></div>
-              </div>
-
-              <div class="card ticker" aria-live="polite">
-                <span class="ticker-dot" aria-hidden="true"></span>
-                <span class="ticker-msg" id="tickerMsg">
-                  <svg aria-hidden="true">
-                    <use href="#i-zap" id="tickerIconUse" />
-                  </svg>
-                  <span class="ticker-text" id="tickerText"
-                    >New lead from Website4U → CRM</span
-                  >
-                </span>
-              </div>
-            </div>
-
-            <!-- RIGHT RAIL (exact mirror of left rail) -->
-            <div class="rail rail--right">
-              <div class="card stat-card">
-                <div class="stat-inner">
-                  <div class="stat-num"><span data-count="0">0</span></div>
-                  <div class="stat-label">
-                    missed leads. Ever. That’s the promise.
-                  </div>
-                </div>
-              </div>
-              <div class="card stat-card">
-                <div class="stat-inner">
-                  <div class="stat-num">
-                    <span data-count="5" data-final="5→1">0</span>
-                  </div>
-                  <div class="stat-label">
-                    five services, one partner, one invoice
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+  <div class="diagram-col">
+    <div class="diagram-wrap" id="diagramWrap">
+      <div class="diagram" id="diagram">
+        <svg viewBox="0 0 1000 420" role="img" aria-label="Website4U, SEO4U, Marketing4U, WhatsApp4U and SMO4U connected with the Build4U CRM">
+          <defs>
+            <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0096C7"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
+            <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00D2FF" stop-opacity=".3"/><stop offset="1" stop-color="#00D2FF" stop-opacity="0"/></radialGradient>
+            <filter id="fGlow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="layer-back" aria-hidden="true">
+            <path id="conn-seo" class="conn" d="M320 154 C360 154 378 188 415 202"/>
+            <path id="conn-web" class="conn" d="M320 277 C360 277 380 245 415 231"/>
+            <path id="conn-mkt" class="conn" d="M680 154 C640 154 622 188 585 202"/>
+            <path id="conn-wa" class="conn" d="M680 277 C640 277 620 245 585 231"/>
+            <path id="conn-smo" class="conn" d="M500 68 C500 96 500 122 500 151"/>
+            <path id="conn-suite" class="conn" d="M500 283 C500 303 500 322 500 340"/>
+            <circle class="pulse-dot" cx="320" cy="154" r="4" data-path="conn-seo"/><circle class="pulse-dot" cx="320" cy="277" r="4" data-path="conn-web"/>
+            <circle class="pulse-dot" cx="680" cy="154" r="4" data-path="conn-mkt"/><circle class="pulse-dot" cx="680" cy="277" r="4" data-path="conn-wa"/>
+            <circle class="pulse-dot" cx="500" cy="68" r="4" data-path="conn-smo"/><circle class="pulse-dot" cx="500" cy="283" r="4" data-path="conn-suite"/>
+          </g>
+          <g class="layer-particles" id="particleLayer" aria-hidden="true"></g>
+          <circle class="hub-glow" cx="500" cy="216" r="116" fill="url(#gGlow)"/>
+          <g class="node node--top" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-tip="Social media that keeps your brand consistent and visible.">
+            <rect x="430" y="16" width="140" height="52" rx="17"/>
+            <use href="#i-social" x="447" y="30" width="22" height="22" class="node-icon"/>
+            <text class="node-label" x="478" y="43">SMO4U</text>
+          </g>
+          <g class="layer-hub">
+            <rect class="hub-rect" x="415" y="151" width="170" height="132" rx="25"/>
+            <g id="hubIcon"><use href="#i-chart" x="484" y="169" width="32" height="32" class="hub-icon"/></g>
+            <text class="hub-title" x="500" y="230">YOUR BUSINESS</text>
+            <text class="hub-sub" x="500" y="254">every lead, one brain</text>
+          </g>
+          <g class="node node--service" data-node="seo" tabindex="0" role="button" aria-label="SEO4U: organic search and rankings" data-tip="Organic search and rankings, built on useful content.">
+            <rect x="20" y="112" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="38" y="128" width="52" height="52" rx="16"/>
+            <use href="#i-search" x="51" y="141" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="108" y="151">SEO4U</text><text class="node-desc" x="108" y="174">organic search &amp; rankings</text>
+          </g>
+          <g class="node node--service" data-node="web" tabindex="0" role="button" aria-label="Website4U: high-converting digital presence" data-tip="A fast, mobile-first website that turns visits into enquiries.">
+            <rect x="20" y="235" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="38" y="251" width="52" height="52" rx="16"/>
+            <use href="#i-web" x="51" y="264" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="108" y="274">WEBSITE4U</text><text class="node-desc" x="108" y="297">high-converting digital presence</text>
+          </g>
+          <g class="node node--service" data-node="mkt" tabindex="0" role="button" aria-label="Marketing4U: smarter campaigns and better results" data-tip="Smarter, consent-aware campaigns that nurture customer relationships.">
+            <rect x="680" y="112" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="698" y="128" width="52" height="52" rx="16"/>
+            <use href="#i-target" x="711" y="141" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="768" y="151">MARKETING4U</text><text class="node-desc" x="768" y="174">smarter campaigns, better results</text>
+          </g>
+          <g class="node node--service" data-node="wa" tabindex="0" role="button" aria-label="WhatsApp4U: automated chat and leads" data-tip="Automated WhatsApp chat, notifications and lead follow-up.">
+            <rect x="680" y="235" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="698" y="251" width="52" height="52" rx="16"/>
+            <use href="#i-chat" x="711" y="264" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="768" y="274">WHATSAPP4U</text><text class="node-desc" x="768" y="297">automated chat &amp; leads</text>
+          </g>
+          <g class="node node--bottom" data-node="suite" tabindex="0" role="button" aria-label="Five in one connected solution" data-tip="All five services work together in one unified ecosystem.">
+            <rect x="400" y="340" width="200" height="68" rx="19"/>
+            <use href="#i-whatsapp" x="418" y="358" width="20" height="20" class="node-icon"/>
+            <use href="#i-check" x="440" y="358" width="20" height="20" class="node-icon node-icon--cyan"/>
+            <use href="#i-star" x="418" y="379" width="20" height="20" class="node-icon node-icon--deep"/>
+            <text class="node-title node-title--small" x="466" y="368">5 IN 1 SOLUTION</text>
+            <text class="node-desc" x="466" y="386">all connected in one</text><text class="node-desc" x="466" y="400">unified ecosystem</text>
+          </g>
+        </svg>
+      </div>
+      <div class="diagram-mobile" aria-label="Five connected Build4U services">
+        <svg class="mobile-flow-lines" viewBox="0 0 360 430" preserveAspectRatio="none" aria-hidden="true">
+          <path id="mobile-smo-flow" d="M180 40V74"/><path id="mobile-seo-flow" d="M165 148C135 174 92 178 86 195"/><path id="mobile-mkt-flow" d="M195 148C225 174 268 178 274 195"/>
+          <path id="mobile-web-flow" d="M165 148C130 218 92 265 86 286"/><path id="mobile-wa-flow" d="M195 148C230 218 268 265 274 286"/><path id="mobile-suite-flow" d="M180 148V365"/>
+          <circle r="4"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#mobile-smo-flow"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="3.3s" begin="-.8s" repeatCount="indefinite"><mpath href="#mobile-seo-flow"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="3.5s" begin="-1.3s" repeatCount="indefinite"><mpath href="#mobile-mkt-flow"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="3.7s" begin="-1.8s" repeatCount="indefinite"><mpath href="#mobile-web-flow"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="4s" begin="-2.2s" repeatCount="indefinite"><mpath href="#mobile-wa-flow"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="3.2s" begin="-.5s" repeatCount="indefinite"><mpath href="#mobile-suite-flow"/></animateMotion></circle>
+        </svg>
+        <div class="mobile-system-pill"><svg><use href="#i-social"/></svg><strong>SMO4U</strong></div>
+        <div class="mobile-system-hub"><svg><use href="#i-chart"/></svg><span><strong>Your Business</strong><small>every lead, one brain</small></span></div>
+        <div class="mobile-system-services">
+          <div class="mobile-service-node"><span><svg><use href="#i-search"/></svg></span><b>SEO4U</b><small>organic search &amp; rankings</small></div>
+          <div class="mobile-service-node"><span><svg><use href="#i-target"/></svg></span><b>Marketing4U</b><small>smarter campaigns, better results</small></div>
+          <div class="mobile-service-node"><span><svg><use href="#i-web"/></svg></span><b>Website4U</b><small>high-converting digital presence</small></div>
+          <div class="mobile-service-node"><span><svg><use href="#i-chat"/></svg></span><b>WhatsApp4U</b><small>automated chat &amp; leads</small></div>
+        </div>
+        <div class="mobile-system-suite"><span class="mobile-suite-icons"><svg><use href="#i-whatsapp"/></svg><svg><use href="#i-check"/></svg><svg><use href="#i-star"/></svg></span><span><strong>5 IN 1 SOLUTION</strong><small>all connected in one unified ecosystem</small></span></div>
+      </div>
+      <div class="diagram-tip" id="diagramTip" role="tooltip"></div>
+    </div>
+    <div class="card ticker" aria-live="polite"><span class="ticker-dot" aria-hidden="true"></span><span class="ticker-msg" id="tickerMsg"><svg aria-hidden="true"><use href="#i-zap" id="tickerIconUse"/></svg><span class="ticker-text" id="tickerText">New lead from Website4U → CRM</span></span></div>
+  </div>
+</div>
         </div>
       </section>
 <section class="tech-pillars" aria-labelledby="pillars-title">
