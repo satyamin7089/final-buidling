@@ -1185,8 +1185,6 @@
 #main.b4u-final-content .tech-pillar{position:relative;grid-column:span 2;display:flex;flex-direction:column;min-height:302px;padding:26px 26px 24px;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(11,22,38,.055),0 20px 44px -32px rgba(23,67,135,.4);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 #main.b4u-final-content .tech-pillar:nth-child(4),#main.b4u-final-content .tech-pillar:nth-child(5){grid-column:span 3}
 #main.b4u-final-content .tech-pillar:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(11,22,38,.09),0 30px 60px -30px rgba(23,67,135,.45)}
-#main.b4u-final-content .tech-pillar.tech-pillar--featured{background:linear-gradient(160deg,#fbfdff,#eaf5ff);box-shadow:0 0 0 2px #7cc0ff,0 26px 54px -30px rgba(37,99,235,.45),inset 0 1px #fff}
-#main.b4u-final-content .tech-pillar.tech-pillar--featured:hover{box-shadow:0 0 0 2px #5aadff,0 34px 62px -30px rgba(37,99,235,.5),inset 0 1px #fff}
 #main.b4u-final-content .tech-pillar-top{display:flex;align-items:center;justify-content:space-between}
 #main.b4u-final-content .tech-pillar-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;color:#fff;background:linear-gradient(145deg,#4b9aff,#155eea);box-shadow:0 14px 26px -14px rgba(21,94,234,.7),inset 0 1px 0 rgba(255,255,255,.4)}
 #main.b4u-final-content .tech-pillar-icon svg{width:24px;height:24px}
