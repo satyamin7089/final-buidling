@@ -51,7 +51,7 @@ get_header();
         <ul class="tech-hero-points reveal" style="--delay:240ms"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Mobile-first, fast and maintainable</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Official platforms and consent-aware data practices</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Clear reporting, not vanity metrics</li></ul>
       </div>
 
-      <div class="tech-stage reveal" style="--delay:140ms" aria-label="Illustrative analytics console">
+      <div class="tech-stage reveal" id="dashboard" style="--delay:140ms" aria-label="Illustrative analytics console">
         <div class="tech-console">
           <div class="console-bar"><span></span><span></span><span></span><strong>Build4U Intelligence Console</strong><span class="console-live"><i></i>Sample workspace</span></div>
           <div class="console-body">

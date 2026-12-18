@@ -20,7 +20,7 @@
     $$('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
       const href = link.getAttribute('href');
       const target = href && href.length > 1 ? $(href) : null;
-      if (target) { event.preventDefault(); lenis.scrollTo(target, { offset: -72, duration: 1.2 }); }
+      if (target && href !== '#contact') { event.preventDefault(); lenis.scrollTo(target, { offset: -72, duration: 1.2 }); }
     }));
   }
   const zone = $('#commandZone');

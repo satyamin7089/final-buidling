@@ -13,7 +13,8 @@ This version keeps the agreed brand palette and IBM Plex Sans/Inter pairing whil
 - **Tablet and mobile (1100px and below):** service cards return to normal document flow; no sticky overlap is applied.
 - **Mobile (760px and below):** content gutters are 20px per side.
 - **Wide monitors:** page content uses a fluid gutter with a 1560px maximum, reducing excessive empty side margins.
-- **Header:** the top notice bar is removed on these two page templates and the pill navigation floats over the banner, then remains fixed while scrolling.
+- **Header:** the top notice bar is removed on these two page templates. Desktop keeps a light pill navigation over the hero; mobile uses a full-width light sticky bar (not a floating pill).
+- **Section alignment:** mobile content keeps 20px side gutters, while headings and body copy use the full inner section width instead of additional character-width caps.
 
 ## Install / preview
 
