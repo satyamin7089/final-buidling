@@ -51,10 +51,10 @@
   // Flow pulses move along every connection into the shared business hub.
   const nodes = [
     { key: 'seo', cx: 180, cy: 230, path: 'conn-seo' },
-    { key: 'web', cx: 180, cy: 280, path: 'conn-web' },
+    { key: 'web', cx: 550, cy: 120, path: 'conn-web' },
     { key: 'mkt', cx: 920, cy: 230, path: 'conn-mkt' },
     { key: 'wa', cx: 920, cy: 280, path: 'conn-wa' },
-    { key: 'smo', cx: 550, cy: 120, path: 'conn-smo' },
+    { key: 'smo', cx: 180, cy: 320, path: 'conn-smo' },
     { key: 'suite', cx: 550, cy: 390, path: 'conn-suite' }
   ];
   $$('.pulse-dot').forEach((dot, index) => {
