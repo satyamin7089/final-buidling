@@ -1,0 +1,103 @@
+/* Build4U Final Version Two — responsive layout system. Loaded after page and premium CSS. */
+:root {
+  --v2-navy:#0B1626; --v2-blue:#0096C7; --v2-cyan:#00D2FF; --v2-deep:#00708F;
+  --v2-bg:#F4F7FB; --v2-white:#FFFFFF; --v2-soft:#EEF3F9; --v2-ink:#26364D;
+  --v2-muted:#5A6B82; --v2-border:#D5E0EC;
+  --v2-gutter:clamp(28px,4.2vw,76px); --v2-content:1560px;
+}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:Inter,sans-serif;color:var(--v2-ink);background:var(--v2-bg)}
+#main.b4u-final-content{width:100%;max-width:none;margin:0;padding:0;overflow:visible!important;background:var(--v2-bg);color:var(--v2-ink);font-family:Inter,sans-serif}
+#main.b4u-final-content *{box-sizing:border-box}
+#main.b4u-final-content :is(h1,h2,h3,h4,h5,h6,.eyebrow,.service-tagline,.tech-title){font-family:'IBM Plex Sans',sans-serif!important}
+#main.b4u-final-content :is(p,li,small,label,button,a){font-family:Inter,sans-serif}
+#main.b4u-final-content .container{width:min(var(--v2-content),calc(100% - var(--v2-gutter)*2));max-width:var(--v2-content);margin-inline:auto}
+#main.b4u-final-content :is(.hero,.tech-hero,.stack-section,.service-section,.tech-dashboard-section,.tech-pillars,.tech-principles,.cta-band){max-width:none}
+#main.b4u-final-content :is(h1,h2,h3){text-wrap:balance}
+#main.b4u-final-content :is(p,.lead,.service-description){max-width:68ch}
+
+/* Float the pill navigation over the hero; remove the separate bar so it cannot push the banner down. */
+body:has(#main.b4u-final-content) .topbar{display:none!important;height:0!important;padding:0!important;border:0!important}
+body:has(#main.b4u-final-content) .site-header,
+body:has(#main.b4u-final-content) .site-header.scrolled{position:fixed!important;inset:0 0 auto!important;z-index:2100!important;width:100%;height:auto;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body:has(#main.b4u-final-content) .site-header .nav-inner{width:min(var(--v2-content),calc(100% - var(--v2-gutter)*2));height:72px;margin:14px auto 0!important;padding:8px 12px 8px 20px!important;border:1px solid rgba(213,224,236,.2);border-radius:999px;background:rgba(11,22,38,.62)!important;backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 18px 50px rgba(11,22,38,.18),inset 0 1px rgba(255,255,255,.14)!important;transition:background .25s,box-shadow .25s}
+body:has(#main.b4u-final-content) .site-header.scrolled .nav-inner{background:rgba(11,22,38,.94)!important;box-shadow:0 16px 44px rgba(11,22,38,.22),inset 0 1px rgba(255,255,255,.12)!important}
+body:has(#main.b4u-final-content) .site-header :is(.logo,.nav-link,.nav-actions .btn){color:#fff}
+body:has(#main.b4u-final-content) .site-header .logo-mark{background:var(--v2-blue);box-shadow:0 0 24px rgba(0,210,255,.3)}
+body:has(#main.b4u-final-content) .site-header .nav-link:hover{color:var(--v2-cyan)}
+body:has(#main.b4u-final-content) .site-header .icon-btn{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+body.admin-bar:has(#main.b4u-final-content) .site-header{top:32px!important}
+@media(max-width:782px){body.admin-bar:has(#main.b4u-final-content) .site-header{top:46px!important}}
+
+/* Banner clears the floating navigation while retaining a confident, wide composition. */
+#main.b4u-final-content>.hero{padding-top:clamp(128px,14vw,190px)!important}
+#main.b4u-final-content>.tech-hero{padding-top:clamp(136px,14vw,190px)!important}
+#main.b4u-final-content .hero-head{width:min(100%,1080px);margin-inline:auto}
+#main.b4u-final-content .hero-head h1{max-width:18ch;margin-inline:auto;font-size:clamp(44px,6.3vw,88px);line-height:.99;letter-spacing:-.055em}
+#main.b4u-final-content .hero-head .lead{max-width:62ch;margin-inline:auto}
+#main.b4u-final-content .tech-title{max-width:13ch;font-size:clamp(46px,5.8vw,82px)!important;line-height:.99;letter-spacing:-.055em}
+#main.b4u-final-content .service-name h2{font-size:clamp(38px,4.4vw,68px)!important;line-height:1;letter-spacing:-.05em}
+#main.b4u-final-content .service-layout{width:min(var(--v2-content),calc(100% - var(--v2-gutter)*2));margin-inline:auto;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);column-gap:clamp(48px,7vw,128px);align-items:center}
+#main.b4u-final-content .service-content{max-width:660px}
+#main.b4u-final-content .service-visual{width:100%;max-width:720px;justify-self:end}
+#main.b4u-final-content .tech-hero{background-color:#0B1626!important;background-image:radial-gradient(900px 650px at 78% 42%,rgba(0,150,199,.23),transparent 62%),radial-gradient(700px 520px at 10% 0%,rgba(0,210,255,.12),transparent 62%),linear-gradient(150deg,#0B1626,#0B1626)!important;color:#fff}
+#main.b4u-final-content :is(.tech-hero,.service-section) .btn-primary{background:linear-gradient(135deg,#0096C7,#00708F)!important;color:#fff!important;border:0!important}
+
+/* Intentional stack only where viewport width/height can present full cards cleanly. */
+#main.b4u-final-content .stack-section{padding:0!important;background:var(--v2-bg)}
+#main.b4u-final-content .stack-deck{position:relative;isolation:isolate}
+#main.b4u-final-content .stack-deck>.service-section{position:sticky;top:clamp(94px,9vh,126px)!important;display:flex;min-height:min(800px,calc(100svh - 112px));padding:clamp(64px,7vh,96px) 0!important;align-items:center;overflow:visible;box-shadow:0 -20px 64px rgba(11,22,38,.08)}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(1){z-index:1}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(2){z-index:2;top:calc(clamp(94px,9vh,126px) + 14px)!important}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(3){z-index:3;top:calc(clamp(94px,9vh,126px) + 28px)!important}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(4){z-index:4;top:calc(clamp(94px,9vh,126px) + 42px)!important}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(5){z-index:5;top:calc(clamp(94px,9vh,126px) + 56px)!important}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(odd){background:#fff}
+#main.b4u-final-content .stack-deck>.service-section:nth-child(even){background:linear-gradient(180deg,#F4F7FB,#EEF3F9)}
+#main.b4u-final-content .stack-deck>.service-section .container{width:min(var(--v2-content),calc(100% - var(--v2-gutter)*2));margin-inline:auto}
+
+@media(max-width:1100px){
+ #main.b4u-final-content .stack-deck>.service-section{position:relative!important;top:auto!important;display:block;min-height:0;padding:clamp(64px,9vw,104px) 0!important;box-shadow:none}
+ #main.b4u-final-content .stack-deck>.service-section .container{width:min(860px,calc(100% - var(--v2-gutter)*2))}
+ #main.b4u-final-content .service-layout{grid-template-columns:1fr;gap:36px;width:min(860px,calc(100% - var(--v2-gutter)*2))}
+ #main.b4u-final-content .service-content{max-width:760px}
+ #main.b4u-final-content .service-visual{max-width:760px;justify-self:center}
+ #main.b4u-final-content .service-section--reverse .service-visual,#main.b4u-final-content .service-section--reverse .service-content{order:initial}
+ #main.b4u-final-content .tech-hero{min-height:auto;padding-bottom:88px}
+ #main.b4u-final-content .tech-hero-grid{grid-template-columns:1fr;gap:42px}
+ #main.b4u-final-content .tech-hero-copy{max-width:760px}
+ #main.b4u-final-content .tech-stage{width:min(100%,760px);margin-inline:auto}
+ #main.b4u-final-content .tech-principle-layout{grid-template-columns:1fr;gap:34px}
+}
+@media(max-width:760px){
+ :root{--v2-gutter:20px}
+ body:has(#main.b4u-final-content) .site-header .nav-inner{width:calc(100% - 40px);height:62px;margin-top:10px!important;padding:6px 8px 6px 14px!important}
+ #main.b4u-final-content>.hero{padding-top:112px!important}
+ #main.b4u-final-content>.tech-hero{padding-top:116px!important;padding-bottom:64px!important}
+ #main.b4u-final-content .hero-head h1{font-size:clamp(40px,9vw,64px);line-height:1.02}
+ #main.b4u-final-content .tech-title{font-size:clamp(40px,9vw,62px)!important;max-width:14ch}
+ #main.b4u-final-content .service-layout{width:calc(100% - 40px);gap:26px}
+ #main.b4u-final-content .stack-deck>.service-section .container{width:calc(100% - 40px)}
+ #main.b4u-final-content .tech-stage{height:440px}
+ #main.b4u-final-content .tech-console{left:50%;width:min(100%,600px);transform:translateX(-50%)}
+ #main.b4u-final-content .tech-float--seo{right:0}
+ #main.b4u-final-content .tech-float--whatsapp{left:0}
+}
+@media(max-width:480px){
+ :root{--v2-gutter:20px}
+ #main.b4u-final-content .container{width:calc(100% - 40px)!important}
+ #main.b4u-final-content .hero-head h1{font-size:clamp(37px,10vw,48px)}
+ #main.b4u-final-content .hero-head .lead{font-size:16px;line-height:1.65}
+ #main.b4u-final-content .tech-title{font-size:clamp(36px,10vw,46px)!important}
+ #main.b4u-final-content .tech-stage{height:350px}
+ #main.b4u-final-content .tech-console{top:5%;width:100%;min-height:300px;border-radius:20px}
+ #main.b4u-final-content .console-body{padding:12px}
+ #main.b4u-final-content .console-grid{grid-template-columns:1fr}
+ #main.b4u-final-content .console-panel--list{display:none}
+ #main.b4u-final-content .tech-float{font-size:12px;padding:8px 10px}
+ #main.b4u-final-content .tech-float--seo{right:-2px}
+ #main.b4u-final-content .tech-float--whatsapp{left:-2px}
+ #main.b4u-final-content .service-name h2{font-size:36px!important}
+ #main.b4u-final-content .service-visual{min-height:350px}
+}
+@media(prefers-reduced-motion:reduce){#main.b4u-final-content *,body:has(#main.b4u-final-content) .site-header *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
