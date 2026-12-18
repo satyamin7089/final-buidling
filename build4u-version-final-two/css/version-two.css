@@ -99,7 +99,6 @@ body.admin-bar:has(#main.b4u-final-content) .site-header{top:32px!important}
  #main.b4u-final-content .tech-float--whatsapp{left:0}
 }
 @media(max-width:600px){
- #main.b4u-final-content .diagram-tip{display:none!important}
  #main.b4u-final-content .ticker{width:100%;margin-top:14px}
  #main.b4u-final-content .chat-card{left:3%;width:94%;transform:none!important}
  #main.b4u-final-content .whatsapp-composition{width:100%;max-width:420px;margin-inline:auto}
@@ -144,7 +143,7 @@ body:has(#main.b4u-final-content) .footer-grid,body:has(#main.b4u-final-content)
 @media(prefers-reduced-motion:reduce){#main.b4u-final-content *,body:has(#main.b4u-final-content) .site-header *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Home hero: reference-matched connected ecosystem, with the original animated flow retained. */
-#main.b4u-final-content>.hero{margin-top:0!important;padding-top:clamp(104px,8vw,128px)!important;padding-bottom:clamp(42px,5vw,68px)!important;background-color:#F4F7FB;background-image:radial-gradient(ellipse 38% 48% at -5% 2%,rgba(0,210,255,.17),transparent 78%),radial-gradient(ellipse 33% 52% at 104% 24%,rgba(0,150,199,.13),transparent 78%),radial-gradient(ellipse 30% 37% at 0% 104%,rgba(0,210,255,.11),transparent 80%),linear-gradient(135deg,#F4F7FB 20%,#F8FBFF 54%,#F1F8FC)}
+#main.b4u-final-content>.hero{margin-top:0!important;padding-top:clamp(104px,8vw,128px)!important;padding-bottom:clamp(42px,5vw,68px)!important;background-color:#fff;background-image:radial-gradient(circle at 10% 20%,rgba(224,239,255,.6) 0%,transparent 45%),radial-gradient(circle at 90% 20%,rgba(224,239,255,.5) 0%,transparent 45%),radial-gradient(circle at 10% 80%,rgba(220,236,255,.6) 0%,transparent 45%),radial-gradient(circle at 90% 80%,rgba(215,234,255,.5) 0%,transparent 45%),#fff}
 #main.b4u-final-content>.hero::before{background:none!important;opacity:0!important}
 #main.b4u-final-content>.hero .hero-glow--tl{width:520px;height:520px;top:-240px;left:-270px;background:rgba(0,150,199,.19);filter:blur(56px)}
 #main.b4u-final-content>.hero .hero-glow--br{width:560px;height:560px;right:-300px;bottom:-320px;background:rgba(0,210,255,.14);filter:blur(64px)}
@@ -152,18 +151,18 @@ body:has(#main.b4u-final-content) .footer-grid,body:has(#main.b4u-final-content)
 #main.b4u-final-content .hero-head{width:100%;max-width:none;margin-inline:auto;text-align:center}
 #main.b4u-final-content .hero-head .chip{margin-bottom:14px;padding:8px 15px;border-radius:999px;background:rgba(0,150,199,.1);color:#0B1626;box-shadow:0 8px 24px -18px rgba(0,112,143,.5),inset 0 1px #fff;font-size:.9rem;font-weight:650;letter-spacing:0}
 #main.b4u-final-content .hero-head .chip::before{content:'';width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#0096C7;box-shadow:0 0 0 4px rgba(0,150,199,.12),0 0 16px rgba(0,210,255,.55)}
-#main.b4u-final-content .hero-head h1{width:100%;max-width:980px;margin:0 auto 12px;font-size:clamp(36px,4.25vw,60px);line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
-#main.b4u-final-content .hero-head .lead{width:100%;max-width:930px;margin:0 auto 20px;color:#40516A;font-size:clamp(16px,1.45vw,19px);line-height:1.45}
+#main.b4u-final-content .hero-head h1{width:100%;max-width:980px;margin:0 auto 12px;font-size:clamp(38px,3.45vw,50px);line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+#main.b4u-final-content .hero-head .lead{width:100%;max-width:780px;margin:0 auto 20px;color:#64748B;font-size:17px;line-height:1.45}
 #main.b4u-final-content .hero-ctas{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
 #main.b4u-final-content .hero-ctas .btn{min-height:48px;padding-inline:22px;border-radius:999px;font-size:.93rem}
-#main.b4u-final-content .hero-ctas .btn-primary{background:linear-gradient(135deg,#0096C7,#00708F)!important;color:#fff!important;box-shadow:0 14px 28px -14px rgba(0,112,143,.62),inset 0 1px rgba(255,255,255,.28)!important}
+#main.b4u-final-content .hero-ctas .btn-primary{background:linear-gradient(135deg,#007BFF,#0056D2)!important;color:#fff!important;box-shadow:0 8px 24px rgba(0,112,240,.25),inset 0 1px rgba(255,255,255,.28)!important}
 #main.b4u-final-content .hero-ctas .btn-ghost{padding-inline:22px;background:rgba(255,255,255,.72);color:#0B1626;box-shadow:0 10px 24px -18px rgba(11,22,38,.35),inset 0 1px #fff}
 #main.b4u-final-content .command-zone{display:block;width:100%;margin:clamp(24px,3vw,34px) auto 0;padding:0}
 #main.b4u-final-content .diagram-col{width:100%;min-width:0}
 #main.b4u-final-content .diagram-wrap{position:relative;width:100%;max-width:1100px;margin-inline:auto;perspective:none}
 #main.b4u-final-content .diagram{width:100%;max-width:1100px;margin-inline:auto;transform:none;will-change:transform}
 #main.b4u-final-content .diagram>svg{display:block;width:100%;height:auto;overflow:visible;transform:none!important}
-#main.b4u-final-content .conn{fill:none;stroke:url(#gLine);stroke-width:1.6;stroke-dasharray:4 8;stroke-linecap:round;opacity:.6;vector-effect:non-scaling-stroke}
+#main.b4u-final-content .conn{fill:none;stroke:url(#gLine);stroke-width:1.75;stroke-dasharray:3 4;stroke-linecap:round;opacity:.62;vector-effect:non-scaling-stroke}
 #main.b4u-final-content #conn-smo,#main.b4u-final-content #conn-suite{stroke:#54AAB8;stroke-width:2;stroke-dasharray:3 7;opacity:.78}
 #main.b4u-final-content .hub-glow{transform-box:fill-box;transform-origin:center;animation:heroHubBreath 4.8s ease-in-out infinite}
 @keyframes heroHubBreath{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.9;transform:scale(1.05)}}
@@ -173,10 +172,13 @@ body:has(#main.b4u-final-content) .footer-grid,body:has(#main.b4u-final-content)
 #main.b4u-final-content .hub-sub{font-family:Inter,sans-serif;font-size:13px;fill:#5A6B82;text-anchor:middle}
 #main.b4u-final-content .node{cursor:pointer;transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
 #main.b4u-final-content .node rect:not(.node-icon-bg){fill:#fff;stroke:none;filter:drop-shadow(0 18px 28px rgba(11,22,38,.105)) drop-shadow(0 3px 8px rgba(0,112,143,.08))}
-#main.b4u-final-content .node-icon-bg{fill:#EEF3F9;stroke:none}
-#main.b4u-final-content .node-icon{color:#0096C7}
-#main.b4u-final-content .node[data-node="mkt"] .node-icon{color:#35AF7A}
-#main.b4u-final-content .node[data-node="wa"] .node-icon{color:#14A88A}
+#main.b4u-final-content .node-icon-bg{fill:#E8F3FF;stroke:none}
+#main.b4u-final-content .node-icon-bg--green{fill:#E8F8F0}
+#main.b4u-final-content .node-icon{color:#007BFF}
+#main.b4u-final-content .node[data-node="mkt"] .node-icon{color:#10B981}
+#main.b4u-final-content .node[data-node="wa"] .node-icon{color:#0084FF}
+#main.b4u-final-content .node-icon--whatsapp{color:#10B981!important}
+#main.b4u-final-content .node-icon--gold{color:#F4B740!important}
 #main.b4u-final-content .node-icon--cyan{color:#00D2FF}
 #main.b4u-final-content .node-icon--deep{color:#00708F}
 #main.b4u-final-content .node-title{font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.02em;fill:#0B1626}
@@ -185,12 +187,23 @@ body:has(#main.b4u-final-content) .footer-grid,body:has(#main.b4u-final-content)
 #main.b4u-final-content .node--top .node-label{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;fill:#26364D;dominant-baseline:middle}
 #main.b4u-final-content .pulse-dot{fill:#00D2FF;filter:url(#fGlow)}
 #main.b4u-final-content .particle{fill:#00D2FF;opacity:0}
-#main.b4u-final-content .ticker{width:min(410px,100%);max-width:410px;height:42px;margin:14px auto 0;padding:0 17px;border-radius:999px;background:rgba(255,255,255,.84);box-shadow:0 15px 34px -25px rgba(11,22,38,.34),inset 0 1px #fff}
+#main.b4u-final-content .ticker{width:min(380px,100%);max-width:380px;height:38px;margin:14px auto 0;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.84);box-shadow:0 15px 34px -25px rgba(11,22,38,.34),inset 0 1px #fff}
 #main.b4u-final-content .ticker-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#0096C7;box-shadow:0 0 0 5px rgba(0,150,199,.1),0 0 14px rgba(0,210,255,.45)}
 #main.b4u-final-content .ticker-msg svg{color:#0096C7}
 #main.b4u-final-content .ticker-text{font-size:12px;color:#26364D}
 #main.b4u-final-content .diagram-mobile{display:none}
+#main.b4u-final-content .diagram-tip{position:absolute;z-index:20;width:min(292px,calc(100% - 24px));padding:19px 20px 16px;border:1px solid rgba(0,112,240,.10);border-radius:20px;background:rgba(255,255,255,.96);box-shadow:0 24px 56px rgba(11,35,68,.16),0 6px 18px rgba(0,112,240,.08),inset 0 1px #fff;backdrop-filter:blur(18px);color:#26364D;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px) scale(.96);transform-origin:50% 100%;transition:opacity .24s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility .24s}
+#main.b4u-final-content .diagram-tip.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#main.b4u-final-content .diagram-tip-kicker{display:block;margin-bottom:8px;color:#0087C7;font:700 9px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#main.b4u-final-content .diagram-tip-title{display:block;color:#0B1626;font:700 18px/1.2 'IBM Plex Sans',sans-serif;letter-spacing:-.025em}
+#main.b4u-final-content .diagram-tip-copy{display:block;margin-top:8px;color:#5A6B82;font:13px/1.55 Inter,sans-serif}
+#main.b4u-final-content .diagram-tip-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 13px;border-radius:999px;background:linear-gradient(135deg,#0096C7,#00708F);color:#fff!important;font:600 11px/1 Inter,sans-serif;text-decoration:none;box-shadow:0 7px 16px rgba(0,112,143,.2)}
+#main.b4u-final-content .diagram-tip-link svg{width:14px;height:14px}
 @media(max-width:900px){
+ #main.b4u-final-content .diagram-tip{width:min(272px,calc(100% - 20px));padding:16px;border-radius:17px}
+ #main.b4u-final-content .diagram-tip-title{font-size:16px}
+ #main.b4u-final-content .diagram-tip-copy{font-size:12px}
+
  #main.b4u-final-content>.hero{padding-top:clamp(96px,12vw,118px)!important;padding-bottom:48px!important}
  #main.b4u-final-content .hero-head h1{font-size:clamp(38px,6vw,54px)}
  #main.b4u-final-content .diagram-wrap,#main.b4u-final-content .diagram{max-width:900px}
