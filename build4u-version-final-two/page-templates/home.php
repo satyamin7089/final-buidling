@@ -90,9 +90,9 @@ get_header();
             <filter id="fGlow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
           <g class="layer-back" aria-hidden="true">
-            <path id="conn-seo" class="conn" d="M440 208 C390 208 340 190 290 190"/>
+            <path id="conn-seo" class="conn" d="M440 230 C390 230 340 190 290 190"/>
             <path id="conn-smo" class="conn" d="M440 278 C390 278 340 338 290 338"/>
-            <path id="conn-mkt" class="conn" d="M660 208 C710 208 760 190 810 190"/>
+            <path id="conn-mkt" class="conn" d="M660 230 C710 230 760 190 810 190"/>
             <path id="conn-wa" class="conn" d="M660 278 C710 278 760 338 810 338"/>
             <path id="conn-web" class="conn conn--vertical" d="M550 200 L550 154"/>
             <path id="conn-suite" class="conn conn--vertical" d="M550 310 L550 356"/>
