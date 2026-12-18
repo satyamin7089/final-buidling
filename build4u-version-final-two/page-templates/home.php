@@ -83,63 +83,53 @@ get_header();
   <div class="diagram-col">
     <div class="diagram-wrap" id="diagramWrap">
       <div class="diagram" id="diagram">
-        <svg viewBox="0 0 1000 420" role="img" aria-label="Website4U, SEO4U, Marketing4U, WhatsApp4U and SMO4U connected with the Build4U CRM">
+        <svg viewBox="0 0 1100 420" role="img" aria-label="Website4U, SEO4U, Marketing4U, WhatsApp4U and SMO4U connected with the Build4U CRM">
           <defs>
-            <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0096C7"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
+            <linearGradient id="gLine" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#0096C7"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
             <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00D2FF" stop-opacity=".3"/><stop offset="1" stop-color="#00D2FF" stop-opacity="0"/></radialGradient>
             <filter id="fGlow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
           <g class="layer-back" aria-hidden="true">
-            <path id="conn-seo" class="conn" d="M320 154 C360 154 378 188 415 202"/>
-            <path id="conn-web" class="conn" d="M320 277 C360 277 380 245 415 231"/>
-            <path id="conn-mkt" class="conn" d="M680 154 C640 154 622 188 585 202"/>
-            <path id="conn-wa" class="conn" d="M680 277 C640 277 620 245 585 231"/>
-            <path id="conn-smo" class="conn" d="M500 68 C500 96 500 122 500 151"/>
-            <path id="conn-suite" class="conn" d="M500 283 C500 303 500 322 500 340"/>
-            <circle class="pulse-dot" cx="320" cy="154" r="4" data-path="conn-seo"/><circle class="pulse-dot" cx="320" cy="277" r="4" data-path="conn-web"/>
-            <circle class="pulse-dot" cx="680" cy="154" r="4" data-path="conn-mkt"/><circle class="pulse-dot" cx="680" cy="277" r="4" data-path="conn-wa"/>
-            <circle class="pulse-dot" cx="500" cy="68" r="4" data-path="conn-smo"/><circle class="pulse-dot" cx="500" cy="283" r="4" data-path="conn-suite"/>
+            <path id="conn-seo" class="conn" d="M430 255 C380 255 340 230 290 230"/>
+            <path id="conn-web" class="conn" d="M430 255 C380 255 340 280 290 280"/>
+            <path id="conn-mkt" class="conn" d="M670 255 C720 255 760 230 810 230"/>
+            <path id="conn-wa" class="conn" d="M670 255 C720 255 760 280 810 280"/>
+            <path id="conn-smo" class="conn conn--vertical" d="M550 210 L550 120"/>
+            <path id="conn-suite" class="conn conn--vertical" d="M550 300 L550 390"/>
+            <circle class="pulse-dot" r="4" data-path="conn-seo"/><circle class="pulse-dot" r="4" data-path="conn-web"/>
+            <circle class="pulse-dot" r="4" data-path="conn-mkt"/><circle class="pulse-dot" r="4" data-path="conn-wa"/>
+            <circle class="pulse-dot" r="4" data-path="conn-smo"/><circle class="pulse-dot" r="4" data-path="conn-suite"/>
           </g>
           <g class="layer-particles" id="particleLayer" aria-hidden="true"></g>
-          <circle class="hub-glow" cx="500" cy="216" r="116" fill="url(#gGlow)"/>
-          <g class="node node--top" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-tip="Social media that keeps your brand consistent and visible.">
-            <rect x="430" y="16" width="140" height="52" rx="17"/>
-            <use href="#i-social" x="447" y="30" width="22" height="22" class="node-icon"/>
-            <text class="node-label" x="478" y="43">SMO4U</text>
+          <circle class="hub-glow" cx="550" cy="255" r="132" fill="url(#gGlow)"/>
+          <g class="node node--top" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-title="SMO4U" data-detail="Build a consistent social presence that keeps your brand visible and memorable." data-link="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" data-cta="Explore social growth">
+            <rect x="485" y="99" width="130" height="42" rx="14"/><use href="#i-globe" x="500" y="109" width="22" height="22" class="node-icon"/><text class="node-label" x="530" y="122">SMO4U</text>
           </g>
           <g class="layer-hub">
-            <rect class="hub-rect" x="415" y="151" width="170" height="132" rx="25"/>
-            <g id="hubIcon"><use href="#i-chart" x="484" y="169" width="32" height="32" class="hub-icon"/></g>
-            <text class="hub-title" x="500" y="230">YOUR BUSINESS</text>
-            <text class="hub-sub" x="500" y="254">every lead, one brain</text>
+            <rect class="hub-rect" x="440" y="200" width="220" height="110" rx="22"/>
+            <g id="hubIcon"><rect x="527" y="224" width="11" height="20" rx="3" fill="#007BFF"/><rect x="543" y="216" width="11" height="28" rx="3" fill="#168BFA"/><rect x="559" y="207" width="11" height="37" rx="3" fill="#00A8E8"/></g>
+            <text class="hub-title" x="550" y="269">YOUR BUSINESS</text>
+            <text class="hub-sub" x="550" y="291">every lead, one brain</text>
           </g>
-          <g class="node node--service" data-node="seo" tabindex="0" role="button" aria-label="SEO4U: organic search and rankings" data-tip="Organic search and rankings, built on useful content.">
-            <rect x="20" y="112" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="38" y="128" width="52" height="52" rx="16"/>
-            <use href="#i-search" x="51" y="141" width="26" height="26" class="node-icon"/>
-            <text class="node-title" x="108" y="151">SEO4U</text><text class="node-desc" x="108" y="174">organic search &amp; rankings</text>
+          <g class="node node--service" data-node="seo" tabindex="0" role="button" aria-label="SEO4U: organic search and rankings" data-title="SEO4U" data-detail="Grow sustainable organic visibility with technical SEO and useful content." data-link="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>" data-cta="Explore SEO4U">
+            <rect x="70" y="194" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="204" width="52" height="52" rx="15"/><use href="#i-search" x="99" y="217" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="154" y="224">SEO4U</text><text class="node-desc" x="154" y="244">organic search &amp;</text><text class="node-desc" x="154" y="258">rankings</text>
           </g>
-          <g class="node node--service" data-node="web" tabindex="0" role="button" aria-label="Website4U: high-converting digital presence" data-tip="A fast, mobile-first website that turns visits into enquiries.">
-            <rect x="20" y="235" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="38" y="251" width="52" height="52" rx="16"/>
-            <use href="#i-web" x="51" y="264" width="26" height="26" class="node-icon"/>
-            <text class="node-title" x="108" y="274">WEBSITE4U</text><text class="node-desc" x="108" y="297">high-converting digital presence</text>
+          <g class="node node--service" data-node="web" tabindex="0" role="button" aria-label="Website4U: high-converting digital presence" data-title="Website4U" data-detail="A fast, mobile-first website that makes your value clear and turns visits into enquiries." data-link="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>" data-cta="Explore Website4U">
+            <rect x="70" y="284" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="294" width="52" height="52" rx="15"/><use href="#i-web" x="99" y="307" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="154" y="314">WEBSITE4U</text><text class="node-desc" x="154" y="334">high-converting digital</text><text class="node-desc" x="154" y="348">presence</text>
           </g>
-          <g class="node node--service" data-node="mkt" tabindex="0" role="button" aria-label="Marketing4U: smarter campaigns and better results" data-tip="Smarter, consent-aware campaigns that nurture customer relationships.">
-            <rect x="680" y="112" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="698" y="128" width="52" height="52" rx="16"/>
-            <use href="#i-target" x="711" y="141" width="26" height="26" class="node-icon"/>
-            <text class="node-title" x="768" y="151">MARKETING4U</text><text class="node-desc" x="768" y="174">smarter campaigns, better results</text>
+          <g class="node node--service" data-node="mkt" tabindex="0" role="button" aria-label="Marketing4U: smarter campaigns and better results" data-title="Marketing4U" data-detail="Create smarter, consent-aware campaigns that nurture prospects and customers." data-link="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" data-cta="Explore Marketing4U">
+            <rect x="810" y="194" width="220" height="72" rx="17"/><rect class="node-icon-bg node-icon-bg--green" x="826" y="204" width="52" height="52" rx="15"/><use href="#i-target" x="839" y="217" width="26" height="26" class="node-icon"/>
+            <text class="node-title" x="894" y="224">MARKETING4U</text><text class="node-desc" x="894" y="244">smarter campaigns,</text><text class="node-desc" x="894" y="258">better results</text>
           </g>
-          <g class="node node--service" data-node="wa" tabindex="0" role="button" aria-label="WhatsApp4U: automated chat and leads" data-tip="Automated WhatsApp chat, notifications and lead follow-up.">
-            <rect x="680" y="235" width="300" height="84" rx="23"/><rect class="node-icon-bg" x="698" y="251" width="52" height="52" rx="16"/>
-            <use href="#i-chat" x="711" y="264" width="26" height="26" class="node-icon"/>
-            <text class="node-title" x="768" y="274">WHATSAPP4U</text><text class="node-desc" x="768" y="297">automated chat &amp; leads</text>
+          <g class="node node--service" data-node="wa" tabindex="0" role="button" aria-label="WhatsApp4U: automated chat and leads" data-title="WhatsApp4U" data-detail="Organize customer conversations and make lead follow-up faster on WhatsApp." data-link="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>" data-cta="Explore WhatsApp4U">
+            <rect x="810" y="284" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="826" y="294" width="52" height="52" rx="15"/><use href="#i-chat" x="839" y="307" width="26" height="26" class="node-icon node-icon--whatsapp"/>
+            <text class="node-title" x="894" y="314">WHATSAPP4U</text><text class="node-desc" x="894" y="334">automated chat &amp;</text><text class="node-desc" x="894" y="348">leads</text>
           </g>
-          <g class="node node--bottom" data-node="suite" tabindex="0" role="button" aria-label="Five in one connected solution" data-tip="All five services work together in one unified ecosystem.">
-            <rect x="400" y="340" width="200" height="68" rx="19"/>
-            <use href="#i-whatsapp" x="418" y="358" width="20" height="20" class="node-icon"/>
-            <use href="#i-check" x="440" y="358" width="20" height="20" class="node-icon node-icon--cyan"/>
-            <use href="#i-star" x="418" y="379" width="20" height="20" class="node-icon node-icon--deep"/>
-            <text class="node-title node-title--small" x="466" y="368">5 IN 1 SOLUTION</text>
-            <text class="node-desc" x="466" y="386">all connected in one</text><text class="node-desc" x="466" y="400">unified ecosystem</text>
+          <g class="node node--bottom" data-node="suite" tabindex="0" role="button" aria-label="Five in one connected solution" data-title="One connected ecosystem" data-detail="Web, SEO, marketing, WhatsApp and CRM work together to keep every lead moving." data-link="#pillars-title" data-cta="See all five services">
+            <rect x="445" y="360" width="210" height="60" rx="15"/><use href="#i-whatsapp" x="460" y="379" width="18" height="18" class="node-icon node-icon--whatsapp"/><use href="#i-check" x="480" y="379" width="18" height="18" class="node-icon node-icon--cyan"/><use href="#i-star" x="460" y="398" width="18" height="18" class="node-icon node-icon--gold"/>
+            <text class="node-title node-title--small" x="505" y="385">5 IN 1 SOLUTION</text><text class="node-desc" x="505" y="402">all connected in one unified ecosystem</text>
           </g>
         </svg>
       </div>
@@ -164,7 +154,12 @@ get_header();
         </div>
         <div class="mobile-system-suite"><span class="mobile-suite-icons"><svg><use href="#i-whatsapp"/></svg><svg><use href="#i-check"/></svg><svg><use href="#i-star"/></svg></span><span><strong>5 IN 1 SOLUTION</strong><small>all connected in one unified ecosystem</small></span></div>
       </div>
-      <div class="diagram-tip" id="diagramTip" role="tooltip"></div>
+      <div class="diagram-tip" id="diagramTip" role="status" aria-live="polite" aria-hidden="true">
+        <span class="diagram-tip-kicker">BUILD4U SERVICE</span>
+        <strong class="diagram-tip-title"></strong>
+        <span class="diagram-tip-copy"></span>
+        <a class="diagram-tip-link" href="#"><span></span><svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
     </div>
     <div class="card ticker" aria-live="polite"><span class="ticker-dot" aria-hidden="true"></span><span class="ticker-msg" id="tickerMsg"><svg aria-hidden="true"><use href="#i-zap" id="tickerIconUse"/></svg><span class="ticker-text" id="tickerText">New lead from Website4U → CRM</span></span></div>
   </div>

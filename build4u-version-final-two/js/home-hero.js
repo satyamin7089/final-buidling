@@ -50,25 +50,25 @@
 
   // Flow pulses move along every connection into the shared business hub.
   const nodes = [
-    { key: 'seo', cx: 170, cy: 154, path: 'conn-seo' },
-    { key: 'web', cx: 170, cy: 277, path: 'conn-web' },
-    { key: 'mkt', cx: 830, cy: 154, path: 'conn-mkt' },
-    { key: 'wa', cx: 830, cy: 277, path: 'conn-wa' },
-    { key: 'smo', cx: 500, cy: 42, path: 'conn-smo' },
-    { key: 'suite', cx: 500, cy: 374, path: 'conn-suite' }
+    { key: 'seo', cx: 180, cy: 230, path: 'conn-seo' },
+    { key: 'web', cx: 180, cy: 280, path: 'conn-web' },
+    { key: 'mkt', cx: 920, cy: 230, path: 'conn-mkt' },
+    { key: 'wa', cx: 920, cy: 280, path: 'conn-wa' },
+    { key: 'smo', cx: 550, cy: 120, path: 'conn-smo' },
+    { key: 'suite', cx: 550, cy: 390, path: 'conn-suite' }
   ];
   $$('.pulse-dot').forEach((dot, index) => {
     const path = document.getElementById(dot.dataset.path);
     if (!path || !path.getTotalLength) return;
     const length = path.getTotalLength();
-    const start = path.getPointAtLength(0);
+    const start = path.getPointAtLength(length);
     dot.setAttribute('cx', start.x);
     dot.setAttribute('cy', start.y);
     const progress = { t: 0 };
     gsap.to(progress, {
       t: 1, duration: 2.6 + (index % 3) * 0.35, repeat: -1, delay: index * 0.42, ease: 'none',
       onUpdate: () => {
-        const point = path.getPointAtLength(progress.t * length);
+        const point = path.getPointAtLength((1 - progress.t) * length);
         dot.setAttribute('cx', point.x);
         dot.setAttribute('cy', point.y);
       },
@@ -91,14 +91,14 @@
         if (!path) return;
         const length = path.getTotalLength();
         const progress = { t: 0 };
-        const point = path.getPointAtLength(0);
+        const point = path.getPointAtLength(length);
         particle.setAttribute('cx', point.x);
         particle.setAttribute('cy', point.y);
         gsap.to(particle, { opacity: .7, duration: .2 });
         gsap.to(progress, {
           t: 1, duration: 1.8 + Math.random() * 1.3, ease: 'power1.inOut',
           onUpdate: () => {
-            const current = path.getPointAtLength(progress.t * length);
+            const current = path.getPointAtLength((1 - progress.t) * length);
             particle.setAttribute('cx', current.x);
             particle.setAttribute('cy', current.y);
           },
@@ -112,39 +112,61 @@
     }
   }
 
-  // Interactive diagram nodes: highlight paths and show their source-provided tooltip.
+  // Premium service card opens on hover and keyboard focus; the card itself remains clickable.
   const tip = $('#diagramTip');
   const wrap = $('#diagramWrap');
-  const hideTip = () => tip?.classList.remove('show');
+  const tipTitle = $('.diagram-tip-title', tip || document);
+  const tipCopy = $('.diagram-tip-copy', tip || document);
+  const tipLink = $('.diagram-tip-link', tip || document);
+  let tipTimer;
+  const cancelTipHide = () => window.clearTimeout(tipTimer);
+  const hideTip = () => {
+    if (!tip) return;
+    tipTimer = window.setTimeout(() => {
+      if (tip.contains(document.activeElement) || tip.matches(':hover')) return;
+      tip.classList.remove('show');
+      tip.setAttribute('aria-hidden', 'true');
+      $$('.node').forEach((other) => gsap.to(other, { opacity: 1, scale: 1, duration: 0.22 }));
+      $$('.conn').forEach((path) => { gsap.killTweensOf(path, 'strokeDashoffset'); gsap.to(path, { opacity: 0.6, strokeDashoffset: 0, duration: 0.22 }); });
+    }, 220);
+  };
+  if (tip) {
+    tip.addEventListener('mouseenter', cancelTipHide);
+    tip.addEventListener('mouseleave', hideTip);
+    tip.addEventListener('focusin', cancelTipHide);
+    tip.addEventListener('focusout', hideTip);
+  }
   $$('.node').forEach((node) => {
     const path = document.getElementById(`conn-${node.dataset.node}`);
     const enter = () => {
+      cancelTipHide();
       if (path) {
-        gsap.to(node, { scale: 1.06, duration: 0.3, ease: 'power3.out' });
-        gsap.to(path, { opacity: 1, duration: 0.3, strokeDashoffset: -14, repeat: -1, ease: 'none' });
+        gsap.to(node, { scale: 1.045, duration: 0.32, ease: 'power3.out' });
+        gsap.to(path, { opacity: 1, strokeDashoffset: -14, duration: 0.32, ease: 'power2.out' });
       }
-      $$('.node').forEach((other) => { if (other !== node) gsap.to(other, { opacity: 0.5, duration: 0.3 }); });
+      $$('.node').forEach((other) => { if (other !== node) gsap.to(other, { opacity: 0.48, duration: 0.25 }); });
       if (tip && wrap) {
-        const found = nodes.find((item) => item.key === node.dataset.node);
-        if (found) {
-          const rect = wrap.getBoundingClientRect();
-          tip.textContent = node.dataset.tip || '';
-          tip.style.left = `${Math.min(Math.max((found.cx / 1000) * rect.width, 118), rect.width - 118)}px`;
-          tip.style.top = `${Math.max((found.cy / 420) * rect.height - tip.offsetHeight - 16, 8)}px`;
-          tip.classList.add('show');
-        }
+        tipTitle.textContent = node.dataset.title || node.getAttribute('aria-label') || 'Build4U service';
+        tipCopy.textContent = node.dataset.detail || '';
+        tipLink.href = node.dataset.link || '#pillars-title';
+        tipLink.querySelector('span').textContent = node.dataset.cta || 'Learn more';
+        tip.classList.add('show');
+        tip.setAttribute('aria-hidden', 'false');
+        tip.style.left = '50%';
+        tip.style.top = '0px';
+        const wrapRect = wrap.getBoundingClientRect();
+        const nodeRect = node.getBoundingClientRect();
+        const centerX = nodeRect.left + nodeRect.width / 2 - wrapRect.left;
+        const topAbove = nodeRect.top - wrapRect.top - tip.offsetHeight - 12;
+        const top = topAbove >= 8 ? topAbove : nodeRect.bottom - wrapRect.top + 12;
+        tip.style.left = `${Math.min(Math.max(centerX, tip.offsetWidth / 2 + 8), wrapRect.width - tip.offsetWidth / 2 - 8)}px`;
+        tip.style.top = `${Math.min(Math.max(top, 8), wrapRect.height - tip.offsetHeight - 8)}px`;
       }
-    };
-    const leave = () => {
-      if (path) { gsap.killTweensOf(path, 'strokeDashoffset'); gsap.set(path, { strokeDashoffset: 0 }); gsap.to(path, { opacity: 0.35, duration: 0.3 }); }
-      gsap.to(node, { scale: 1, duration: 0.3, ease: 'power3.out' });
-      $$('.node').forEach((other) => gsap.to(other, { opacity: 1, duration: 0.3 }));
-      hideTip();
     };
     node.addEventListener('mouseenter', enter);
-    node.addEventListener('mouseleave', leave);
+    node.addEventListener('mouseleave', hideTip);
     node.addEventListener('focus', enter);
-    node.addEventListener('blur', leave);
+    node.addEventListener('blur', hideTip);
   });
 
   // Restrained desktop parallax gives the connected system a little depth without shifting its cards.
